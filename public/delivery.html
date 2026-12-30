@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WolloCafe — Delivery Rider Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            wollo: {
+              dark: '#14110F', card: '#1E1916', border: '#2E2622',
+              gold: '#E59843', amber: '#D97724', red: '#C83E31',
+              cream: '#F9F5F0', muted: '#A69B95'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #14110F; color: #F9F5F0; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="flex-grow flex items-center justify-center p-4">
+    <div class="w-full max-w-sm p-6 sm:p-8 rounded-3xl bg-wollo-card border border-wollo-border shadow-2xl space-y-5">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-wollo-gold to-wollo-red flex items-center justify-center text-wollo-dark font-extrabold text-lg">W</div>
+        <div>
+          <div class="font-extrabold text-lg leading-none">WOLLO<span class="text-wollo-gold">Cafe</span></div>
+          <p class="text-xs text-wollo-muted mt-0.5">Delivery Rider Portal</p>
+        </div>
+      </div>
+      <form onsubmit="event.preventDefault(); signIn();" class="space-y-4">
+        <div>
+          <label for="rider-name-input" class="block text-xs font-semibold uppercase tracking-wider text-wollo-muted mb-1.5">Your Rider Name</label>
+          <input id="rider-name-input" type="text" required maxlength="40" placeholder="e.g. Dawit / Abebe" class="w-full rounded-xl bg-wollo-dark border border-wollo-border px-4 py-2.5 text-sm text-white focus:outline-none focus:border-wollo-gold" />
+        </div>
+        <div>
+          <label for="delivery-secret-input" class="block text-xs font-semibold uppercase tracking-wider text-wollo-muted mb-1.5">Rider Password</label>
+          <input id="delivery-secret-input" type="password" required placeholder="Enter DELIVERY_SECRET" class="w-full rounded-xl bg-wollo-dark border border-wollo-border px-4 py-2.5 text-sm text-white focus:outline-none focus:border-wollo-gold" />
+        </div>
+        <p id="login-error" class="hidden text-xs text-red-400 font-semibold"></p>
+        <button type="submit" id="login-btn" class="w-full py-3 rounded-xl bg-wollo-gold text-wollo-dark font-extrabold text-sm hover:bg-amber-400 transition">Start Shift</button>
+      </form>
+      <a href="/" class="block text-center text-xs text-wollo-muted hover:text-wollo-gold transition">← Back to Customer Website</a>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="hidden flex-grow flex flex-col">
+    <header class="bg-wollo-card/90 backdrop-blur border-b border-wollo-border sticky top-0 z-30">
+      <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-wollo-gold to-wollo-red flex items-center justify-center text-wollo-dark font-extrabold shrink-0">W</div>
+          <div class="min-w-0">
+            <h1 class="font-bold text-sm text-white leading-none truncate">Rider: <span id="header-rider-name" class="text-wollo-gold"></span></h1>
+            <p id="last-updated" class="text-[11px] text-wollo-muted mt-0.5">Live delivery queue</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <label class="inline-flex items-center gap-1 text-[11px] text-wollo-muted cursor-pointer bg-wollo-dark border border-wollo-border px-2.5 py-1.5 rounded-xl">
+            <input type="checkbox" id="sound-alert-toggle" checked class="accent-wollo-gold" />
+            Sound
+          </label>
+          <button onclick="loadOrders()" class="px-3 py-1.5 rounded-xl bg-wollo-gold text-wollo-dark font-bold text-xs hover:bg-amber-400 transition">Refresh</button>
+          <button onclick="signOut()" class="px-2.5 py-1.5 rounded-xl bg-wollo-dark border border-wollo-border text-xs font-semibold text-wollo-muted hover:text-white transition">Lock</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-3xl w-full mx-auto px-4 py-5 space-y-4 flex-grow">
+      <!-- FILTER TABS -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1">
+        <button data-tab="active" onclick="setTab('active')" class="tab-btn px-4 py-2 rounded-full text-xs font-bold bg-wollo-gold text-wollo-dark shrink-0">Active Deliveries</button>
+        <button data-tab="delivered" onclick="setTab('delivered')" class="tab-btn px-4 py-2 rounded-full text-xs font-bold bg-wollo-card border border-wollo-border text-wollo-muted shrink-0">Delivered Today</button>
+      </div>
+
+      <div id="orders-error" class="hidden p-4 rounded-2xl bg-red-950/40 border border-red-700/50 text-xs text-red-200"></div>
+      <div id="orders-list" class="space-y-4"></div>
+
+      <!-- CASH TO RETURN SUMMARY -->
+      <div class="p-4 rounded-2xl bg-wollo-card border border-wollo-border flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] uppercase tracking-wider text-wollo-gold font-bold block">Cash Collected Today</span>
+          <p id="cash-rider-label" class="text-xs text-wollo-muted">Cash orders to return to cafe</p>
+        </div>
+        <p id="cash-total" class="text-xl font-extrabold text-white shrink-0">0 ETB</p>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-stone-900 border border-wollo-gold text-white text-xs font-semibold shadow-2xl"></div>
+
+  <script>
+    const STATUS_STYLES = {
+      'Order Received': 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+      'Preparing': 'bg-blue-500/20 text-blue-300 border-blue-500/40',
+      'Ready for Pickup': 'bg-purple-500/20 text-purple-300 border-purple-500/40',
+      'Out for Delivery': 'bg-orange-500/20 text-orange-300 border-orange-500/40',
+      'Delivered': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+    };
+
+    let deliverySecret = sessionStorage.getItem('wollo_delivery_secret') || '';
+    let riderName = localStorage.getItem('wollo_rider_name') || '';
+    let allOrders = [];
+    let knownOrderCodes = new Set();
+    let hasLoadedOnce = false;
+    let currentTab = 'active';
+    let refreshTimer = null;
+
+    if (riderName) {
+      document.getElementById('rider-name-input').value = riderName;
+    }
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__tt);
+      window.__tt = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function playChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [587.33, 880].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.14);
+          gain.gain.setValueAtTime(0.2, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 0.36);
+        });
+      } catch (_) {}
+    }
+
+    async function signIn() {
+      const nameVal = document.getElementById('rider-name-input').value.trim();
+      const secretVal = document.getElementById('delivery-secret-input').value.trim();
+      const errEl = document.getElementById('login-error');
+      const btn = document.getElementById('login-btn');
+      if (!nameVal) return;
+
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Checking...';
+      riderName = nameVal;
+      deliverySecret = secretVal;
+
+      const ok = await loadOrders();
+      btn.disabled = false;
+      btn.textContent = 'Start Shift';
+
+      if (ok) {
+        localStorage.setItem('wollo_rider_name', riderName);
+        sessionStorage.setItem('wollo_delivery_secret', deliverySecret);
+        document.getElementById('header-rider-name').textContent = riderName;
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('dashboard').classList.remove('hidden');
+        startAutoRefresh();
+      } else {
+        deliverySecret = '';
+        errEl.textContent = 'Invalid rider password or server not configured yet.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function signOut() {
+      sessionStorage.removeItem('wollo_delivery_secret');
+      deliverySecret = '';
+      clearInterval(refreshTimer);
+      document.getElementById('dashboard').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      document.getElementById('delivery-secret-input').value = '';
+    }
+
+    function setTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.className = btn.dataset.tab === tab
+          ? 'tab-btn px-4 py-2 rounded-full text-xs font-bold bg-wollo-gold text-wollo-dark shrink-0'
+          : 'tab-btn px-4 py-2 rounded-full text-xs font-bold bg-wollo-card border border-wollo-border text-wollo-muted shrink-0';
+      });
+      renderOrders();
+    }
+
+    async function loadOrders() {
+      const errEl = document.getElementById('orders-error');
+      try {
+        const res = await fetch('/api/delivery/orders', {
+          headers: { 'x-delivery-secret': deliverySecret }
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          errEl.textContent = data.error || 'Could not load delivery orders.';
+          errEl.classList.remove('hidden');
+          return false;
+        }
+        errEl.classList.add('hidden');
+        const nextOrders = data.orders || [];
+        if (hasLoadedOnce) {
+          const hasNew = nextOrders.some(o => !knownOrderCodes.has(o.orderCode) && o.status !== 'Delivered');
+          if (hasNew && document.getElementById('sound-alert-toggle').checked) {
+            playChime();
+            showToast('🔔 New delivery order!');
+          }
+        }
+        knownOrderCodes = new Set(nextOrders.map(o => o.orderCode));
+        hasLoadedOnce = true;
+        allOrders = nextOrders;
+        updateCashSummary();
+        renderOrders();
+        document.getElementById('last-updated').textContent = `Updated ${new Date().toLocaleTimeString('en-GB')}`;
+        return true;
+      } catch (_) {
+        errEl.textContent = 'Network error while loading orders.';
+        errEl.classList.remove('hidden');
+        return false;
+      }
+    }
+
+    function updateCashSummary() {
+      const todayStr = new Date().toDateString();
+      const myCash = allOrders.filter(o =>
+        o.status === 'Delivered' &&
+        o.paymentMethod === 'cash' &&
+        new Date(o.createdAt).toDateString() === todayStr &&
+        (!o.riderName || o.riderName.toLowerCase() === riderName.toLowerCase())
+      );
+      const total = myCash.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+      document.getElementById('cash-total').textContent = `${total.toLocaleString()} ETB`;
+      document.getElementById('cash-rider-label').textContent = `${myCash.length} cash order${myCash.length === 1 ? '' : 's'} by ${riderName || 'you'}`;
+    }
+
+    function renderOrders() {
+      const listEl = document.getElementById('orders-list');
+      const todayStr = new Date().toDateString();
+      const filtered = currentTab === 'active'
+        ? allOrders.filter(o => o.status !== 'Delivered')
+        : allOrders.filter(o => o.status === 'Delivered' && new Date(o.createdAt).toDateString() === todayStr);
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="p-10 text-center rounded-2xl bg-wollo-card border border-wollo-border text-sm text-wollo-muted">${currentTab === 'active' ? 'No active delivery orders right now.' : 'No delivered orders today yet.'}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(o => {
+        const badgeStyle = STATUS_STYLES[o.status] || 'bg-stone-800 text-stone-200 border-stone-600';
+        const isCash = o.paymentMethod === 'cash';
+        const payBadge = isCash
+          ? `<span class="inline-flex items-center px-3 py-1 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-extrabold">💵 COLLECT CASH: ${esc(o.total)} ETB</span>`
+          : `<span class="inline-flex items-center px-3 py-1 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold">✅ PAID (${esc(o.paymentMethod.toUpperCase())})</span>`;
+        const itemsSummary = (o.items || []).map(i => `${esc(i.qty)}× ${esc(i.nameEn)}`).join(', ');
+        const timeStr = new Date(o.createdAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+        const safeCode = esc(o.orderCode);
+
+        return `
+          <div class="p-5 rounded-2xl bg-wollo-card border border-wollo-border space-y-4 shadow-lg">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xl font-extrabold text-white">${safeCode}</span>
+                  <span class="text-xs text-wollo-muted">${esc(timeStr)}</span>
+                  ${o.riderName ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-wollo-dark border border-wollo-gold/40 text-wollo-gold">🛵 ${esc(o.riderName)}</span>` : ''}
+                </div>
+                <p class="text-sm font-bold text-white mt-1">${esc(o.customerName)}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${badgeStyle} shrink-0">${esc(o.status)}</span>
+            </div>
+
+            <div>${payBadge}</div>
+
+            <div class="p-3 rounded-xl bg-wollo-dark border border-wollo-border text-xs space-y-1.5">
+              <p class="text-stone-300"><strong class="text-white">Address:</strong> ${esc(o.deliveryAddress || 'GPS pin attached')}</p>
+              <p class="text-stone-400"><strong class="text-stone-300">Items:</strong> ${itemsSummary || '—'}</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <a href="tel:${esc(o.customerPhone)}" class="py-2.5 rounded-xl bg-wollo-dark border border-wollo-border text-center text-xs font-bold text-wollo-gold hover:border-wollo-gold transition">📞 Call Customer</a>
+              ${o.mapsUrl
+                ? `<a href="${esc(o.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl bg-wollo-dark border border-wollo-border text-center text-xs font-bold text-sky-300 hover:border-sky-400 transition">📍 Open Maps</a>`
+                : `<span class="py-2.5 rounded-xl bg-wollo-dark/50 border border-wollo-border/50 text-center text-xs text-stone-500">No GPS pin</span>`}
+            </div>
+
+            ${o.status !== 'Delivered' ? `
+              <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-wollo-border">
+                <button onclick="updateDelivery('${safeCode}', 'Out for Delivery')" class="py-3 rounded-xl bg-orange-600 text-white font-extrabold text-xs hover:bg-orange-500 transition">🛵 Start Delivery</button>
+                <button onclick="updateDelivery('${safeCode}', 'Delivered')" class="py-3 rounded-xl bg-emerald-600 text-white font-extrabold text-xs hover:bg-emerald-500 transition">✅ Mark Delivered</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function updateDelivery(orderCode, status) {
+      try {
+        const res = await fetch('/api/delivery/orders', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', 'x-delivery-secret': deliverySecret },
+          body: JSON.stringify({ orderCode, status, riderName })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showToast(data.error || 'Could not update order');
+          return;
+        }
+        showToast(`${orderCode} → ${status} (${riderName})`);
+        loadOrders();
+      } catch (_) {
+        showToast('Network error while updating');
+      }
+    }
+
+    function startAutoRefresh() {
+      clearInterval(refreshTimer);
+      refreshTimer = setInterval(() => {
+        if (deliverySecret) loadOrders();
+      }, 20000);
+    }
+
+    if (deliverySecret && riderName) {
+      loadOrders().then(ok => {
+        if (ok) {
+          document.getElementById('header-rider-name').textContent = riderName;
+          document.getElementById('login-screen').classList.add('hidden');
+          document.getElementById('dashboard').classList.remove('hidden');
+          startAutoRefresh();
+        } else {
+          sessionStorage.removeItem('wollo_delivery_secret');
+          deliverySecret = '';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
