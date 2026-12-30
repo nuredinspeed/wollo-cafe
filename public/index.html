@@ -49,3 +49,947 @@
         <div class="flex items-center gap-2">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-wollo-gold to-wollo-red flex items-center justify-center text-wollo-dark font-extrabold text-lg shadow-md">W</div>
           <div>
+            <div class="font-extrabold tracking-tight text-lg leading-none flex items-center">
+              <span class="text-white">WOLLO</span><span class="text-wollo-gold ml-0.5">Cafe</span>
+            </div>
+            <p class="text-[10px] text-wollo-muted tracking-wide" data-i18n="tagline">At your door in minutes.</p>
+            <p class="text-[9px] text-wollo-gold/80 tracking-wider font-semibold">Made with Nuredin</p>
+          </div>
+        </div>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-1 bg-wollo-card/90 p-1 rounded-2xl border border-wollo-border">
+        <button onclick="switchTab('home')" data-tab="home" class="nav-tab px-3 py-1.5 rounded-xl text-sm font-medium transition text-wollo-muted hover:text-white" data-i18n="nav_home">Home</button>
+        <button onclick="switchTab('menu')" data-tab="menu" class="nav-tab px-3 py-1.5 rounded-xl text-sm font-medium transition text-wollo-muted hover:text-white" data-i18n="nav_menu">Menu</button>
+        <button onclick="switchTab('offers')" data-tab="offers" class="nav-tab px-3 py-1.5 rounded-xl text-sm font-medium transition text-wollo-muted hover:text-white" data-i18n="nav_offers">Offers</button>
+        <button onclick="switchTab('checkout')" data-tab="checkout" class="nav-tab px-3 py-1.5 rounded-xl text-sm font-medium transition text-wollo-muted hover:text-white" data-i18n="nav_order">Order</button>
+        <button onclick="switchTab('track')" data-tab="track" class="nav-tab px-3 py-1.5 rounded-xl text-sm font-medium transition text-wollo-muted hover:text-white" data-i18n="nav_track">Track Order</button>
+        <button onclick="switchTab('gallery')" data-tab="gallery" class="nav-tab px-3 py-1.5 rounded-xl text-sm font-semibold transition bg-wollo-gold text-wollo-dark" data-i18n="nav_gallery">Gallery</button>
+        <button onclick="switchTab('about')" data-tab="about" class="nav-tab px-3 py-1.5 rounded-xl text-sm font-medium transition text-wollo-muted hover:text-white" data-i18n="nav_about">About</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleLanguage()" id="lang-btn" class="px-2.5 py-1.5 rounded-xl bg-wollo-card border border-wollo-border hover:border-wollo-gold/50 text-xs font-semibold text-wollo-cream transition">አማ / EN</button>
+        <a href="https://t.me/wollocafeofficial" target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-wollo-card border border-wollo-border hover:border-wollo-gold/50 text-xs font-semibold text-wollo-cream transition">
+          <svg class="w-3.5 h-3.5 text-wollo-gold" fill="currentColor" viewBox="0 0 24 24"><path d="M21.94 4.3 2.9 11.63c-1.3.5-1.29 1.19-.24 1.5l4.9 1.53 1.9 5.79c.23.63.12.88.77.88.5 0 .72-.23.99-.5l2.38-2.31 4.94 3.65c.9.5 1.55.24 1.78-.84l3.22-15.2c.33-1.32-.5-1.92-1.4-1.52Z"/></svg>
+          <span data-i18n="telegram">Telegram</span>
+        </a>
+        <button onclick="toggleCart(true)" class="relative flex items-center gap-2 px-3 py-1.5 rounded-xl bg-wollo-gold text-wollo-dark font-bold text-xs sm:text-sm shadow hover:bg-amber-400 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          <span class="hidden sm:inline" data-i18n="cart">Cart</span>
+          <span id="cart-badge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-wollo-dark text-wollo-gold font-extrabold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- GALLERY -->
+    <section id="view-gallery" class="tab-view space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-wollo-border pb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-wollo-gold">INSIDE WOLLO</span>
+          <h1 class="text-3xl sm:text-4xl font-serif font-bold text-white mt-1" data-i18n="gallery_title">Gallery</h1>
+          <p class="text-wollo-muted text-sm sm:text-base mt-1 max-w-2xl">Explore our warm Kombolcha dining room, flame-grilled signature burgers, traditional Ethiopian coffee ceremony, and fresh dishes.</p>
+        </div>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="filterGallery('all')" data-gfilter="all" class="gallery-pill active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-wollo-gold text-wollo-dark transition shrink-0">All Photos</button>
+          <button onclick="filterGallery('interior')" data-gfilter="interior" class="gallery-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-wollo-card border border-wollo-border text-wollo-muted hover:text-white transition shrink-0">Interior</button>
+          <button onclick="filterGallery('burgers')" data-gfilter="burgers" class="gallery-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-wollo-card border border-wollo-border text-wollo-muted hover:text-white transition shrink-0">Signature Burgers</button>
+          <button onclick="filterGallery('coffee')" data-gfilter="coffee" class="gallery-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-wollo-card border border-wollo-border text-wollo-muted hover:text-white transition shrink-0">Ethiopian Coffee</button>
+          <button onclick="filterGallery('fasting')" data-gfilter="fasting" class="gallery-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-wollo-card border border-wollo-border text-wollo-muted hover:text-white transition shrink-0">Ethiopian Dishes</button>
+          <button onclick="filterGallery('pastries')" data-gfilter="pastries" class="gallery-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-wollo-card border border-wollo-border text-wollo-muted hover:text-white transition shrink-0">Pizzas &amp; Pastries</button>
+        </div>
+      </div>
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- HOME -->
+    <section id="view-home" class="tab-view hidden space-y-12">
+      <div class="relative rounded-3xl overflow-hidden border border-wollo-border bg-gradient-to-br from-stone-900 via-wollo-card to-stone-950 p-6 sm:p-12 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-wollo-gold/15 border border-wollo-gold/30 text-wollo-gold text-xs font-semibold">
+              <span>📍 Kombolcha, Ethiopia</span><span>•</span><span>Open Daily 7:30 AM – 10:30 PM</span>
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-white leading-tight">Simple food done properly. <span class="text-wollo-gold italic">At your door in minutes.</span></h1>
+            <p class="text-wollo-muted text-base sm:text-lg max-w-xl">From our signature flame-grilled Wollo Special Burgers to traditional Shiro and freshly roasted Ethiopian coffee—every plate is crafted to order.</p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button onclick="switchTab('menu')" class="px-6 py-3 rounded-2xl bg-wollo-gold text-wollo-dark font-extrabold text-sm sm:text-base shadow-lg hover:bg-amber-400 transition">Explore Full Menu</button>
+              <button onclick="openCheckout()" class="px-6 py-3 rounded-2xl bg-wollo-card border border-wollo-border hover:border-wollo-gold/60 text-white font-semibold text-sm sm:text-base transition">Order &amp; Pay Online</button>
+              <button onclick="switchTab('track')" class="px-5 py-3 rounded-2xl bg-stone-900/90 border border-wollo-border hover:border-stone-600 text-wollo-muted hover:text-white font-medium text-sm transition">Track Order</button>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="relative rounded-2xl overflow-hidden border border-wollo-border shadow-xl aspect-[4/3] bg-stone-900">
+              <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80" alt="Wollo Special Burger" onerror="this.src='https://placehold.co/800x600/1E1916/E59843?text=Wollo+Special+Burger'" class="w-full h-full object-cover" />
+              <div class="absolute bottom-3 left-3 right-3 p-3.5 rounded-xl bg-wollo-dark/90 backdrop-blur border border-wollo-border flex items-center justify-between">
+                <div><span class="text-[11px] uppercase tracking-wider text-wollo-gold font-bold">House Signature</span><h3 class="text-sm font-bold text-white">Wollo Special Burger (ወሎ ስፔሻል በርገር)</h3></div>
+                <span class="px-3 py-1 rounded-lg bg-wollo-gold text-wollo-dark font-extrabold text-xs">450 ETB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="p-6 rounded-2xl bg-wollo-card border border-wollo-border"><div class="text-2xl mb-2">🍔</div><h3 class="font-bold text-lg text-white">Flame-Grilled Burgers</h3><p class="text-sm text-wollo-muted mt-1">Prepared fresh to order with house-baked buns, melted cheese, crisp local produce, and signature Wollo sauce.</p></div>
+        <div class="p-6 rounded-2xl bg-wollo-card border border-wollo-border"><div class="text-2xl mb-2">🍲</div><h3 class="font-bold text-lg text-white">Authentic Ethiopian Dishes</h3><p class="text-sm text-wollo-muted mt-1">Rich Shiro, Misir Wat, Kik Alicha, and generous platters prepared with care every day.</p></div>
+        <div class="p-6 rounded-2xl bg-wollo-card border border-wollo-border"><div class="text-2xl mb-2">☕</div><h3 class="font-bold text-lg text-white">Ethiopian Coffee &amp; Mojitos</h3><p class="text-sm text-wollo-muted mt-1">Freshly roasted highland beans brewed with tradition alongside refreshing iced coffees, fresh juices, and mojitos.</p></div>
+      </div>
+      <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-wollo-card to-stone-900 border border-wollo-gold/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div><h3 class="text-xl sm:text-2xl font-serif font-bold text-white">Order online &amp; track live</h3><p class="text-sm text-wollo-muted mt-1">Place your order directly on our website, attach your Telebirr or CBE screenshot, and receive an instant order number to track status live.</p></div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button onclick="openCheckout()" class="px-5 py-2.5 rounded-xl bg-wollo-gold text-wollo-dark font-bold text-sm hover:bg-amber-400 transition">Start an Order</button>
+          <button onclick="switchTab('track')" class="px-5 py-2.5 rounded-xl bg-stone-800 border border-stone-600 text-white font-bold text-sm hover:bg-stone-700 transition">Track Order</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="view-menu" class="tab-view hidden space-y-8">
+      <div class="border-b border-wollo-border pb-6">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-wollo-gold">WOLLO MENU</span>
+        <h1 class="text-3xl sm:text-4xl font-serif font-bold text-white mt-1" data-i18n="menu_title">What's on the menu?</h1>
+        <p class="text-wollo-muted text-sm sm:text-base mt-1" data-i18n="menu_subtitle">From our grill to the bakery counter — made fresh with love.</p>
+        <div id="menu-categories" class="flex items-center gap-2 overflow-x-auto no-scrollbar mt-5 pb-1"></div>
+      </div>
+      <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- OFFERS -->
+    <section id="view-offers" class="tab-view hidden space-y-8">
+      <div class="border-b border-wollo-border pb-6">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-wollo-gold">EXCLUSIVE OFFERS</span>
+        <h1 class="text-3xl sm:text-4xl font-serif font-bold text-white mt-1">Special Combos &amp; Table Deals</h1>
+        <p class="text-wollo-muted text-sm sm:text-base mt-1">Use our valid promo codes in your cart, or order a share platter for the whole table.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-2xl bg-gradient-to-br from-wollo-card to-stone-900 border border-wollo-gold/40 flex flex-col justify-between">
+          <div><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-wollo-gold text-wollo-dark">10% OFF COUPON</span><h3 class="text-2xl font-serif font-bold text-white mt-3">Welcome to Wollo Discount</h3><p class="text-sm text-wollo-muted mt-2">Enjoy 10% off any burger, Ethiopian dish, or coffee order when ordering online or scanning at your table.</p></div>
+          <div class="mt-6 pt-4 border-t border-wollo-border flex items-center justify-between"><div><span class="text-xs text-wollo-muted block">Promo Code:</span><code class="text-base font-extrabold text-wollo-gold">WOLLO10</code></div><button onclick="applyPromoPreset('WOLLO10')" class="px-4 py-2 rounded-xl bg-wollo-gold text-wollo-dark font-bold text-xs hover:bg-amber-400 transition">Apply in Cart</button></div>
+        </div>
+        <div class="p-6 rounded-2xl bg-gradient-to-br from-wollo-card to-stone-900 border border-wollo-border flex flex-col justify-between">
+          <div><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">SHARE PLATTER</span><h3 class="text-2xl font-serif font-bold text-white mt-3">Wollo Family Platter + 2 Drinks</h3><p class="text-sm text-wollo-muted mt-2">Order our signature Wollo Family Platter with Shiro, Misir Wat, and a choice of two fresh juices for the table.</p></div>
+          <div class="mt-6 pt-4 border-t border-wollo-border flex items-center justify-between"><span class="text-lg font-extrabold text-white">650 ETB</span><button onclick="addToCart('wollo-family-platter')" class="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-stone-600 text-white font-bold text-xs transition">Add Platter</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKOUT -->
+    <section id="view-checkout" class="tab-view hidden space-y-8">
+      <div class="max-w-3xl mx-auto space-y-6">
+        <div class="border-b border-wollo-border pb-6">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-wollo-gold">WOLLO CAFE</span>
+          <h1 class="text-3xl sm:text-4xl font-serif font-bold text-white mt-1" data-i18n="order_title">Order &amp; Payment</h1>
+          <p class="text-wollo-muted text-sm sm:text-base mt-1">Fill in your details, choose how you'll pay, and place your order directly on our website. You'll immediately receive an order number and tracking token.</p>
+        </div>
+        <form id="checkout-form" onsubmit="event.preventDefault(); submitOrder();" class="space-y-6">
+          <div class="p-5 sm:p-6 rounded-2xl bg-wollo-card border border-wollo-border">
+            <div class="flex items-center justify-between mb-4"><h2 class="text-sm font-bold uppercase tracking-wider text-wollo-gold">1 · Your Order</h2><button type="button" onclick="toggleCart(true)" class="text-xs font-semibold text-wollo-muted hover:text-wollo-gold transition">Edit cart</button></div>
+            <div id="checkout-summary" class="space-y-2 text-sm"></div>
+          </div>
+          <div class="p-5 sm:p-6 rounded-2xl bg-wollo-card border border-wollo-border space-y-4">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-wollo-gold">2 · Your Details</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div><label for="co-name" class="block text-xs font-semibold uppercase tracking-wider text-wollo-muted mb-1.5">Full Name <span class="text-wollo-gold">*</span></label><input id="co-name" type="text" required maxlength="60" placeholder="e.g. Dawit Bekele" class="w-full rounded-xl bg-wollo-dark border border-wollo-border px-4 py-2.5 text-sm text-white focus:outline-none focus:border-wollo-gold" /></div>
+              <div><label for="co-phone" class="block text-xs font-semibold uppercase tracking-wider text-wollo-muted mb-1.5">Phone Number <span class="text-wollo-gold">*</span></label><input id="co-phone" type="tel" required maxlength="20" placeholder="e.g. 0953 040 440" class="w-full rounded-xl bg-wollo-dark border border-wollo-border px-4 py-2.5 text-sm text-white focus:outline-none focus:border-wollo-gold" /></div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-wollo-muted mb-1.5">Order Type <span class="text-wollo-gold">*</span></label>
+              <div class="grid grid-cols-3 gap-2">
+                <label class="cursor-pointer"><input type="radio" name="order-type" value="dinein" class="peer sr-only" checked onchange="updateOrderTypeFields()" /><div class="text-center px-2 py-2.5 rounded-xl bg-wollo-dark border border-wollo-border text-xs font-semibold text-wollo-muted peer-checked:bg-wollo-gold peer-checked:text-wollo-dark peer-checked:border-wollo-gold transition">Dine-In</div></label>
+                <label class="cursor-pointer"><input type="radio" name="order-type" value="takeaway" class="peer sr-only" onchange="updateOrderTypeFields()" /><div class="text-center px-2 py-2.5 rounded-xl bg-wollo-dark border border-wollo-border text-xs font-semibold text-wollo-muted peer-checked:bg-wollo-gold peer-checked:text-wollo-dark peer-checked:border-wollo-gold transition">Takeaway</div></label>
+                <label class="cursor-pointer"><input type="radio" name="order-type" value="delivery" class="peer sr-only" onchange="updateOrderTypeFields()" /><div class="text-center px-2 py-2.5 rounded-xl bg-wollo-dark border border-wollo-border text-xs font-semibold text-wollo-muted peer-checked:bg-wollo-gold peer-checked:text-wollo-dark peer-checked:border-wollo-gold transition">Delivery</div></label>
+              </div>
+            </div>
+            <div id="co-table-wrap"><label for="co-table" class="block text-xs font-semibold uppercase tracking-wider text-wollo-muted mb-1.5">Table Number <span class="text-wollo-gold">*</span></label><input id="co-table" type="text" maxlength="10" placeholder="e.g. Table 4" class="w-full rounded-xl bg-wollo-dark border border-wollo-border px-4 py-2.5 text-sm text-white focus:outline-none focus:border-wollo-gold" /></div>
+            <div id="co-address-wrap" class="hidden space-y-2.5">
+              <div><label for="co-address" class="block text-xs font-semibold uppercase tracking-wider text-wollo-muted mb-1.5">Delivery Address <span class="text-wollo-gold">*</span></label><input id="co-address" type="text" maxlength="120" placeholder="e.g. Near Kombolcha Textile Factory, Apt 3B" class="w-full rounded-xl bg-wollo-dark border border-wollo-border px-4 py-2.5 text-sm text-white focus:outline-none focus:border-wollo-gold" /></div>
+              <div class="p-3.5 rounded-xl bg-amber-950/30 border border-amber-700/40 space-y-2">
+                <p class="text-[11px] text-amber-200 leading-relaxed">📍 <strong class="text-amber-100">Share your exact location</strong> so the rider finds you faster. Your Google Maps link is saved straight with your order.</p>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="shareLocation()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-wollo-gold text-wollo-dark font-bold text-xs hover:bg-amber-400 transition"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Share My Exact Location</button>
+                  <button type="button" onclick="clearLocation()" id="clear-location-btn" class="hidden px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-stone-600 text-xs font-semibold text-white transition">✕ Clear Location</button>
+                </div>
+                <div id="co-location-status" class="hidden"></div>
+              </div>
+            </div>
+            <div><label for="co-notes" class="block text-xs font-semibold uppercase tracking-wider text-wollo-muted mb-1.5">Order Notes (optional)</label><textarea id="co-notes" rows="2" maxlength="200" placeholder="Extra spicy, no onions..." class="w-full rounded-xl bg-wollo-dark border border-wollo-border px-4 py-2.5 text-sm text-white focus:outline-none focus:border-wollo-gold resize-none"></textarea></div>
+          </div>
+          <div class="p-5 sm:p-6 rounded-2xl bg-wollo-card border border-wollo-border space-y-4">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-wollo-gold">3 · Payment Method</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <label class="pay-option cursor-pointer"><input type="radio" name="pay-method" value="telebirr" class="sr-only" checked onchange="updatePaymentFields()" /><div class="px-4 py-3 rounded-xl bg-wollo-dark border border-wollo-border transition"><span class="block text-sm font-bold text-white">Telebirr</span><span class="block text-[11px] text-wollo-muted mt-0.5">Mobile money transfer</span></div></label>
+              <label class="pay-option cursor-pointer"><input type="radio" name="pay-method" value="bank" class="sr-only" onchange="updatePaymentFields()" /><div class="px-4 py-3 rounded-xl bg-wollo-dark border border-wollo-border transition"><span class="block text-sm font-bold text-white">CBE Bank Transfer</span><span class="block text-[11px] text-wollo-muted mt-0.5">Commercial Bank of Ethiopia</span></div></label>
+              <label class="pay-option cursor-pointer"><input type="radio" name="pay-method" value="cash" class="sr-only" onchange="updatePaymentFields()" /><div class="px-4 py-3 rounded-xl bg-wollo-dark border border-wollo-border transition"><span class="block text-sm font-bold text-white">Cash</span><span class="block text-[11px] text-wollo-muted mt-0.5">Pay at counter or on delivery</span></div></label>
+            </div>
+            <div id="co-pay-instructions" class="p-4 rounded-xl bg-stone-950 border border-wollo-border text-xs space-y-1.5"></div>
+            <div id="co-proof-wrap" class="p-4 rounded-xl bg-amber-950/30 border border-amber-700/50 text-xs text-amber-200 space-y-2.5">
+              <div class="flex gap-2"><span class="text-lg leading-none">📸</span><span><strong class="text-amber-100">Upload your payment screenshot (recommended for faster confirmation).</strong> After paying via Telebirr or CBE, attach your receipt image below. It's stored securely with your order — no Telegram or email needed.</span></div>
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="co-proof-input" type="file" accept="image/jpeg,image/png,image/webp" onchange="handleProofFile(this)" class="block w-full text-xs text-stone-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-wollo-gold file:text-wollo-dark hover:file:bg-amber-400 cursor-pointer" />
+                <button type="button" id="co-proof-clear" onclick="clearProofFile()" class="hidden px-3 py-1.5 rounded-lg bg-stone-800 border border-stone-600 text-white text-[11px] font-semibold hover:bg-stone-700 transition">✕ Remove Image</button>
+              </div>
+              <p id="co-proof-status" class="hidden text-[11px] text-emerald-300"></p>
+              <img id="co-proof-preview" src="" alt="Payment receipt preview" class="hidden max-h-40 rounded-lg border border-wollo-border object-contain bg-stone-950" />
+            </div>
+          </div>
+          <div class="p-5 sm:p-6 rounded-2xl bg-wollo-card border border-wollo-border space-y-4">
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs text-wollo-muted"><span>Subtotal</span><span id="co-subtotal">0 ETB</span></div>
+              <div class="flex justify-between text-xs text-emerald-400"><span>Discount</span><span id="co-discount">-0 ETB</span></div>
+              <div class="flex justify-between text-base font-extrabold text-white pt-2 border-t border-wollo-border"><span>Total to Pay</span><span id="co-total" class="text-wollo-gold">0 ETB</span></div>
+            </div>
+            <div class="pt-1">
+              <button type="submit" id="co-submit-btn" class="w-full py-3.5 rounded-xl bg-wollo-gold text-wollo-dark font-extrabold text-sm hover:bg-amber-400 transition flex items-center justify-center gap-2">Place Order Now</button>
+            </div>
+            <p id="co-error-msg" class="hidden text-xs text-red-300 bg-red-950/40 border border-red-700/50 rounded-xl p-3"></p>
+            <p class="text-[11px] text-stone-500 text-center">Your order is saved straight into our kitchen system automatically. You'll receive an instant Order Number and Verification Token to track your meal.</p>
+          </div>
+        </form>
+        <div id="checkout-confirmation" class="hidden p-6 rounded-2xl bg-emerald-950/40 border border-emerald-700/60 space-y-4">
+          <h3 class="text-lg font-bold text-emerald-300">✅ Order Received!</h3>
+          <p id="checkout-confirmation-text" class="text-sm text-stone-200"></p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-stone-950 border border-stone-800 rounded-xl p-4">
+            <div><span class="block text-[10px] uppercase tracking-wider text-wollo-muted font-bold">Order Number</span><span id="confirm-order-code" class="text-xl font-extrabold text-white"></span></div>
+            <div><span class="block text-[10px] uppercase tracking-wider text-wollo-muted font-bold">Verification Token</span><span id="confirm-order-token" class="text-xl font-extrabold text-wollo-gold font-mono"></span></div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="trackLastOrder()" class="px-4 py-2.5 rounded-xl bg-wollo-gold text-wollo-dark font-bold text-xs hover:bg-amber-400 transition">Track This Order</button>
+            <button type="button" onclick="copyLastOrderRef()" class="px-4 py-2.5 rounded-xl bg-stone-800 border border-stone-600 text-white font-bold text-xs hover:bg-stone-700 transition">Copy Number &amp; Token</button>
+            <button type="button" onclick="switchTab('menu')" class="px-4 py-2.5 rounded-xl bg-stone-900 border border-stone-700 text-stone-200 font-bold text-xs hover:bg-stone-800 transition">Back to Menu</button>
+          </div>
+          <p class="text-[11px] text-amber-200 bg-amber-950/40 border border-amber-700/40 rounded-xl p-2.5">Save your <strong>Order Number</strong> and <strong>Verification Token</strong> so you can check your status anytime in the Track Order tab.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRACK ORDER -->
+    <section id="view-track" class="tab-view hidden space-y-8">
+      <div class="max-w-3xl mx-auto space-y-6">
+        <div class="border-b border-wollo-border pb-6">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-wollo-gold">WOLLO CAFE</span>
+          <h1 class="text-3xl sm:text-4xl font-serif font-bold text-white mt-1" data-i18n="track_title">Track your order</h1>
+          <p class="text-wollo-muted text-sm sm:text-base mt-1" data-i18n="track_subtitle">Enter your order number anytime to see the latest status, even after you close the website.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-stone-900/90 border border-wollo-border text-xs space-y-2">
+          <div class="flex items-center gap-2"><span class="font-bold text-wollo-gold uppercase tracking-wider">🔐 Secure Order Lookup</span></div>
+          <p class="text-stone-300">For your privacy, tracking requires <strong class="text-white">both</strong> your order number and the private verification token shown right after you place your order.</p>
+          <div class="flex flex-wrap gap-2 pt-1"><button id="load-last-order-btn" onclick="trackLastOrder()" class="hidden px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-700">Load My Last Order</button></div>
+        </div>
+        <div class="p-6 rounded-2xl bg-wollo-card border border-wollo-border space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><label for="track-order-id" class="block text-xs font-semibold uppercase tracking-wider text-wollo-muted mb-1.5">Order Number</label><input id="track-order-id" type="text" placeholder="e.g. #1001" class="w-full rounded-xl bg-wollo-dark border border-wollo-border px-4 py-2.5 text-sm text-white focus:outline-none focus:border-wollo-gold" /></div>
+            <div><label for="track-order-token" class="block text-xs font-semibold uppercase tracking-wider text-wollo-muted mb-1.5">Verification Token <span class="text-wollo-gold">(required)</span></label><input id="track-order-token" type="text" placeholder="e.g. WOL-7741" class="w-full rounded-xl bg-wollo-dark border border-wollo-border px-4 py-2.5 text-sm text-white focus:outline-none focus:border-wollo-gold" /></div>
+          </div>
+          <button onclick="lookupOrder()" id="track-submit-btn" class="w-full py-3 rounded-xl bg-wollo-gold text-wollo-dark font-extrabold text-sm hover:bg-amber-400 transition">Check Order Status</button>
+        </div>
+        <div id="track-result-container" class="p-6 rounded-2xl bg-wollo-card border border-wollo-border"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="view-about" class="tab-view hidden space-y-10">
+      <div class="max-w-4xl mx-auto space-y-8">
+        <div class="border-b border-wollo-border pb-6">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-wollo-gold">THE WOLLO EXPERIENCE</span>
+          <h1 class="text-3xl sm:text-5xl font-serif font-bold text-white mt-2">Small kitchen. Big care.</h1>
+          <p class="text-wollo-muted text-base sm:text-lg mt-4 leading-relaxed">Wollo is built around simple food done properly: fresh ingredients, careful preparation and warm Ethiopian hospitality. From our signature burgers to our Ethiopian dishes and coffee, every plate is prepared to feel like it matters.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-wollo-card border border-wollo-border space-y-2"><span class="text-xs font-bold uppercase tracking-widest text-wollo-gold">01 • Quality</span><h3 class="text-xl font-serif font-bold text-white">Fresh daily</h3><p class="text-sm text-wollo-muted leading-relaxed">We source fresh local vegetables, ground beef, and highland Ethiopian coffee beans daily so every bite and cup tastes vibrant.</p></div>
+          <div class="p-6 rounded-2xl bg-wollo-card border border-wollo-border space-y-2"><span class="text-xs font-bold uppercase tracking-widest text-wollo-gold">02 • Craft</span><h3 class="text-xl font-serif font-bold text-white">Made to order</h3><p class="text-sm text-wollo-muted leading-relaxed">No heat lamps or shortcuts. Whether it’s a Wollo Special Burger or bubbling Shiro, your meal is cooked the moment you order.</p></div>
+          <div class="p-6 rounded-2xl bg-wollo-card border border-wollo-border space-y-2"><span class="text-xs font-bold uppercase tracking-widest text-wollo-gold">03 • Hospitality</span><h3 class="text-xl font-serif font-bold text-white">Made with love</h3><p class="text-sm text-wollo-muted leading-relaxed">Located in the heart of Kombolcha, our dining room is a welcoming space for families, students, and travelers alike.</p></div>
+        </div>
+        <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-wollo-card to-stone-900 border border-wollo-border grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <div class="space-y-3">
+            <span class="text-xs font-bold uppercase tracking-widest text-wollo-gold">Visit Us in Kombolcha</span>
+            <h3 class="text-2xl font-serif font-bold text-white">We’re ready to welcome you</h3>
+            <ul class="space-y-2 text-sm text-wollo-muted">
+              <li><strong class="text-white">Phone:</strong> <a href="tel:0953040440" class="hover:text-wollo-gold transition">0953 040 440</a></li>
+              <li><strong class="text-white">Telebirr:</strong> <span class="text-wollo-gold font-semibold">0953040440</span> <span class="text-stone-400">(Nuredin Endris)</span></li>
+              <li><strong class="text-white">CBE Account:</strong> <span class="text-wollo-gold font-semibold">1000330893827</span> <span class="text-stone-400">(Nuredin Endris)</span></li>
+              <li><strong class="text-white">Email:</strong> <a href="mailto:wollocafeofficial@gmail.com" class="hover:text-wollo-gold transition">wollocafeofficial@gmail.com</a></li>
+              <li><strong class="text-white">Telegram:</strong> <a href="https://t.me/wollocafeofficial" target="_blank" rel="noopener noreferrer" class="text-wollo-gold hover:underline">@wollocafeofficial</a></li>
+            </ul>
+            <a href="https://t.me/wollocafeofficial" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-2 px-4 py-2.5 rounded-xl bg-wollo-gold text-wollo-dark font-bold text-xs hover:bg-amber-400 transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M21.94 4.3 2.9 11.63c-1.3.5-1.29 1.19-.24 1.5l4.9 1.53 1.9 5.79c.23.63.12.88.77.88.5 0 .72-.23.99-.5l2.38-2.31 4.94 3.65c.9.5 1.55.24 1.78-.84l3.22-15.2c.33-1.32-.5-1.92-1.4-1.52Z"/></svg>
+              Chat with us on Telegram
+            </a>
+          </div>
+          <div class="p-5 rounded-xl bg-wollo-dark border border-wollo-border text-center space-y-3">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-wollo-gold/10 border border-wollo-gold/40 flex items-center justify-center text-wollo-gold font-extrabold text-xl">QR</div>
+            <h4 class="font-bold text-white text-sm">Scan at your table</h4>
+            <p class="text-xs text-wollo-muted">Dine-in guests can scan their table QR code to browse the live menu and send orders directly to the kitchen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-3xl w-full bg-wollo-card border border-wollo-border rounded-2xl overflow-hidden shadow-2xl">
+      <div class="relative aspect-video bg-black">
+        <img id="lightbox-img" src="" alt="Preview" class="w-full h-full object-cover" />
+        <button onclick="closeLightbox()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/70 text-white hover:bg-wollo-gold hover:text-wollo-dark font-bold flex items-center justify-center transition">✕</button>
+      </div>
+      <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div><span id="lightbox-cat" class="text-[11px] font-bold uppercase tracking-widest text-wollo-gold"></span><h3 id="lightbox-title" class="text-xl font-serif font-bold text-white mt-0.5"></h3><p id="lightbox-desc" class="text-sm text-wollo-muted mt-1"></p></div>
+        <button onclick="closeLightbox(); switchTab('menu');" class="px-4 py-2 rounded-xl bg-wollo-gold text-wollo-dark font-bold text-xs shrink-0 hover:bg-amber-400 transition">Order from Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div id="cart-drawer-backdrop" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-wollo-card border-l border-wollo-border shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-wollo-border flex items-center justify-between">
+      <div><h2 class="text-lg font-bold text-white">Your Wollo Cart</h2><p class="text-xs text-wollo-muted">Freshly prepared to order in Kombolcha</p></div>
+      <button onclick="toggleCart(false)" aria-label="Close cart" class="w-8 h-8 rounded-lg bg-wollo-dark border border-wollo-border text-wollo-muted hover:text-white flex items-center justify-center">✕</button>
+    </div>
+    <div id="cart-items-list" class="flex-grow overflow-y-auto p-5 space-y-4"></div>
+    <div class="p-4 bg-stone-950 border-t border-wollo-border space-y-3">
+      <span class="text-[11px] font-bold uppercase tracking-wider text-wollo-gold">Promo Code</span>
+      <div class="flex gap-2">
+        <input id="cart-coupon-input" type="text" placeholder="Coupon (e.g. WOLLO10)" maxlength="24" class="flex-grow rounded-xl bg-wollo-dark border border-wollo-border px-3 py-1.5 text-xs text-white focus:outline-none focus:border-wollo-gold" onkeydown="if(event.key==='Enter'){applyCartCoupon();}" />
+        <button onclick="applyCartCoupon()" class="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 border border-stone-600 text-xs font-bold text-white">Apply</button>
+      </div>
+      <p id="cart-security-msg" class="text-[11px] text-stone-400" aria-live="polite"></p>
+    </div>
+    <div class="p-5 border-t border-wollo-border bg-wollo-dark space-y-3">
+      <div class="flex justify-between text-xs text-wollo-muted"><span>Subtotal</span><span id="cart-subtotal">0 ETB</span></div>
+      <div class="flex justify-between text-xs text-emerald-400"><span>Discount</span><span id="cart-discount">-0 ETB</span></div>
+      <div class="flex justify-between text-base font-extrabold text-white pt-2 border-t border-wollo-border"><span>Total</span><span id="cart-total" class="text-wollo-gold">0 ETB</span></div>
+      <button onclick="openCheckout()" class="w-full py-3 rounded-xl bg-wollo-gold text-wollo-dark font-extrabold text-sm hover:bg-amber-400 transition">Continue to Order &amp; Payment</button>
+    </div>
+  </aside>
+
+  <!-- FOOTER -->
+  <footer class="bg-wollo-card border-t border-wollo-border mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-10 border-b border-wollo-border">
+        <div class="lg:col-span-2 space-y-3">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-wollo-gold to-wollo-red flex items-center justify-center text-wollo-dark font-extrabold">W</div>
+            <span class="font-extrabold text-lg text-white">WOLLO<span class="text-wollo-gold">Cafe</span></span>
+          </div>
+          <p class="text-xs text-wollo-muted font-medium">At your door in minutes.</p>
+          <p class="text-xs text-wollo-muted max-w-sm leading-relaxed">
+            Kombolcha, Ethiopia<br />
+            Phone / Telebirr: <a href="tel:0953040440" class="text-wollo-gold hover:underline">0953 040 440</a> (Nuredin Endris)<br />
+            CBE: <span class="text-wollo-gold">1000330893827</span> (Nuredin Endris)<br />
+            Email: <a href="mailto:wollocafeofficial@gmail.com" class="text-wollo-gold hover:underline">wollocafeofficial@gmail.com</a><br />
+            Telegram: <a href="https://t.me/wollocafeofficial" target="_blank" rel="noopener noreferrer" class="text-wollo-gold hover:underline">@wollocafeofficial</a>
+          </p>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Explore</h4>
+          <ul class="space-y-2 text-xs text-wollo-muted">
+            <li><button onclick="switchTab('home')" class="hover:text-wollo-gold transition">Home</button></li>
+            <li><button onclick="switchTab('menu')" class="hover:text-wollo-gold transition">Menu</button></li>
+            <li><button onclick="switchTab('offers')" class="hover:text-wollo-gold transition">Exclusive Offers</button></li>
+            <li><button onclick="openCheckout()" class="hover:text-wollo-gold transition">Order &amp; Payment</button></li>
+            <li><button onclick="switchTab('track')" class="hover:text-wollo-gold transition">Track Order</button></li>
+            <li><button onclick="switchTab('gallery')" class="hover:text-wollo-gold transition">Gallery</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Wollo</h4>
+          <ul class="space-y-2 text-xs text-wollo-muted">
+            <li><button onclick="switchTab('about')" class="hover:text-wollo-gold transition">About us</button></li>
+            <li><button onclick="switchTab('about')" class="hover:text-wollo-gold transition">Contact</button></li>
+            <li><button onclick="showToast('Table QR Scanner ready!')" class="hover:text-wollo-gold transition">QR codes</button></li>
+            <li><button onclick="filterMenuByFavorites()" class="hover:text-wollo-gold transition">Favorites</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Get in touch</h4>
+          <ul class="space-y-2 text-xs text-wollo-muted">
+            <li><a href="https://t.me/wollocafeofficial" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-wollo-gold transition"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M21.94 4.3 2.9 11.63c-1.3.5-1.29 1.19-.24 1.5l4.9 1.53 1.9 5.79c.23.63.12.88.77.88.5 0 .72-.23.99-.5l2.38-2.31 4.94 3.65c.9.5 1.55.24 1.78-.84l3.22-15.2c.33-1.32-.5-1.92-1.4-1.52Z"/></svg>Telegram: @wollocafeofficial</a></li>
+            <li><a href="tel:0953040440" class="hover:text-wollo-gold transition">Phone: 0953 040 440</a></li>
+            <li><a href="mailto:wollocafeofficial@gmail.com" class="hover:text-wollo-gold transition">wollocafeofficial@gmail.com</a></li>
+            <li><button onclick="openCheckout()" class="hover:text-wollo-gold transition">Send your order</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-wollo-muted gap-2">
+        <p>© 2026 Wollo Cafe. All rights reserved.</p>
+        <p class="text-[11px] text-stone-500">Kombolcha, Ethiopia • Open Daily 7:30 AM – 10:30 PM</p>
+      </div>
+      <div class="pt-3 text-center">
+        <p class="text-[11px] text-stone-500">Website designed and developed by <span class="text-wollo-gold font-semibold">Nuredin Endris</span>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE NAV -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 glass-nav border-t border-wollo-border px-2 py-1.5 flex items-center justify-around">
+    <button onclick="switchTab('home')" data-mtab="home" class="mobile-nav-btn flex flex-col items-center py-1 px-3 rounded-xl text-wollo-muted"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg><span class="text-[10px] font-medium mt-0.5">Home</span></button>
+    <button onclick="switchTab('menu')" data-mtab="menu" class="mobile-nav-btn flex flex-col items-center py-1 px-3 rounded-xl text-wollo-muted"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/></svg><span class="text-[10px] font-medium mt-0.5">Menu</span></button>
+    <button onclick="openCheckout()" data-mtab="checkout" class="mobile-nav-btn flex flex-col items-center py-1 px-3 rounded-xl text-wollo-muted"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg><span class="text-[10px] font-medium mt-0.5">Order</span></button>
+    <button onclick="toggleCart(true)" class="flex flex-col items-center py-1 px-3 rounded-xl text-wollo-gold relative"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg><span class="text-[10px] font-bold mt-0.5">Cart</span></button>
+    <button onclick="switchTab('track')" data-mtab="track" class="mobile-nav-btn flex flex-col items-center py-1 px-3 rounded-xl text-wollo-muted"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg><span class="text-[10px] font-medium mt-0.5">Track</span></button>
+  </nav>
+
+  <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-stone-900 border border-wollo-gold text-white text-xs font-semibold shadow-2xl" role="status" aria-live="polite"></div>
+
+  <script>
+    const CONTACT = {
+      telegramUsername: 'wollocafeofficial',
+      telegramUrl: 'https://t.me/wollocafeofficial',
+      email: 'wollocafeofficial@gmail.com',
+      phone: '0953040440',
+      phoneDisplay: '0953 040 440',
+      telebirr: '0953040440',
+      cbeAccount: '1000330893827',
+      accountName: 'Nuredin Endris'
+    };
+    const PAYMENT_INFO = {
+      telebirr: { label: 'Telebirr', lines: [`Account: ${CONTACT.telebirr}`, `Name: ${CONTACT.accountName}`], extra: 'Transfer the exact total, then upload your payment confirmation screenshot below.' },
+      bank: { label: 'CBE Bank Transfer', lines: ['Commercial Bank of Ethiopia', `Account: ${CONTACT.cbeAccount}`, `Name: ${CONTACT.accountName}`], extra: 'Transfer the exact total, then upload your payment confirmation screenshot below.' },
+      cash: { label: 'Cash', lines: ['Pay at the counter when you arrive,', 'or to the rider on delivery.'], extra: '' }
+    };
+
+    let currentLang = 'en';
+    let activeMenuCategory = 'All';
+    let currentLocation = null;
+    const favoritesSet = new Set(['wollo-special-burger', 'shiro']);
+
+    const i18nStrings = {
+      en: { tagline: 'At your door in minutes.', nav_home: 'Home', nav_menu: 'Menu', nav_offers: 'Offers', nav_order: 'Order', nav_track: 'Track Order', nav_gallery: 'Gallery', nav_about: 'About', telegram: 'Telegram', cart: 'Cart', gallery_title: 'Gallery', menu_title: "What's on the menu?", menu_subtitle: 'From our grill to the bakery counter — made fresh with love.', order_title: 'Order & Payment', track_title: 'Track your order', track_subtitle: 'Enter your order number anytime to see the latest status, even after you close the website.' },
+      am: { tagline: 'በደራህ ደቂቃዎች ውስጥ።', nav_home: 'መነሻ', nav_menu: 'ሜኑ', nav_offers: 'ቅናሾች', nav_order: 'ትዕዛዝ', nav_track: 'ትዕዛዝ ይከታተሉ', nav_gallery: 'ጋለሪ', nav_about: 'ስለ እኛ', telegram: 'ቴሌግራም', cart: 'ቅርጫት', gallery_title: 'ወሎ ጋለሪ', menu_title: 'በሜኑአችን ምን አለ?', menu_subtitle: 'ከግሪላችን እስከ ዳቦ መጋገሪያችን — በፍቅርና በጥራት የተዘጋጀ።', order_title: 'ትዕዛዝና ክፍያ', track_title: 'ትዕዛዝዎን ይከታተሉ', track_subtitle: 'ድረ-ገጹን ቢዘጉትም እንኳ የትዕዛዝ ቁጥርዎን በማስገባት ያለበትን ደረጃ ይመልከቱ።' }
+    };
+
+    const galleryItems = [
+      { id: 'g1', category: 'interior', categoryLabel: 'Interior', title: 'Warm Kombolcha Dining Room', desc: 'Cozy seating, warm ambient lighting, and welcoming Ethiopian hospitality.', img: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80' },
+      { id: 'g2', category: 'burgers', categoryLabel: 'Signature Burgers', title: 'Wollo Special Burger (ወሎ ስፔሻል በርገር)', desc: 'Double flame-grilled beef richness with melted cheese, fresh vegetables, and house Wollo sauce.', img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80' },
+      { id: 'g3', category: 'coffee', categoryLabel: 'Ethiopian Coffee', title: 'Traditional Jebena & Espresso Bar', desc: 'Freshly roasted Ethiopian highland beans poured with ceremony and rich crema.', img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80' },
+      { id: 'g4', category: 'fasting', categoryLabel: 'Ethiopian Dishes', title: 'Shiro & Fresh Injera', desc: 'Served bubbling hot in a traditional clay mitad with fresh teff injera and green chilies.', img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80' },
+      { id: 'g5', category: 'pastries', categoryLabel: 'Pizzas & Pastries', title: 'Wood-Style Wollo Special Pizza', desc: 'Hand-stretched dough topped with mozzarella, seasoned beef, bell peppers, and olives.', img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80' },
+      { id: 'g6', category: 'burgers', categoryLabel: 'Signature Burgers', title: 'Classic Cheese Burger (ቺዝ በርገር)', desc: 'Juicy grilled patty finished with melted cheddar and crisp lettuce on a toasted sesame bun.', img: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80' },
+      { id: 'g7', category: 'pastries', categoryLabel: 'Pizzas & Pastries', title: 'Bakery Counter Cakes & Pastries', desc: 'Freshly baked layered cakes, croissants, and sweet treats paired with macchiato.', img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80' },
+      { id: 'g8', category: 'interior', categoryLabel: 'Interior', title: 'Evening Vibes at Wollo Cafe', desc: 'The perfect spot in Kombolcha for evening burgers, milkshakes, and friends.', img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    function renderGalleryItems(items) {
+      const grid = document.getElementById('gallery-grid');
+      if (!items.length) { grid.innerHTML = `<div class="col-span-full p-10 text-center rounded-2xl bg-wollo-card border border-wollo-border"><p class="text-white font-bold">No photos found.</p></div>`; return; }
+      grid.innerHTML = items.map(item => `
+        <div onclick="openLightbox('${item.id}')" class="group cursor-pointer rounded-2xl overflow-hidden bg-wollo-card border border-wollo-border hover:border-wollo-gold/60 transition shadow-md flex flex-col">
+          <div class="relative aspect-[4/3] overflow-hidden bg-stone-900">
+            <img src="${item.img}" alt="${item.title}" onerror="this.src='https://placehold.co/600x450/1E1916/E59843?text=Wollo+Gallery'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-wollo-dark/85 text-wollo-gold border border-wollo-border">${item.categoryLabel}</span>
+          </div>
+          <div class="p-4 flex-grow flex flex-col justify-between">
+            <div><h3 class="font-bold text-white text-sm group-hover:text-wollo-gold transition">${item.title}</h3><p class="text-xs text-wollo-muted mt-1 line-clamp-2">${item.desc}</p></div>
+            <span class="text-[11px] text-wollo-gold font-semibold mt-3 inline-flex items-center gap-1">Click to enlarge →</span>
+          </div>
+        </div>
+      `).join('');
+    }
+    function renderGallery(category = 'all') { const list = category === 'all' ? galleryItems : galleryItems.filter(item => item.category === category); renderGalleryItems(list); }
+    function filterGallery(category) {
+      document.querySelectorAll('.gallery-pill').forEach(btn => {
+        btn.className = btn.dataset.gfilter === category ? 'gallery-pill active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-wollo-gold text-wollo-dark transition shrink-0' : 'gallery-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-wollo-card border border-wollo-border text-wollo-muted hover:text-white transition shrink-0';
+      });
+      renderGallery(category);
+    }
+    function openLightbox(id) {
+      const item = galleryItems.find(g => g.id === id); if (!item) return;
+      document.getElementById('lightbox-img').src = item.img; document.getElementById('lightbox-img').alt = item.title;
+      document.getElementById('lightbox-cat').textContent = item.categoryLabel; document.getElementById('lightbox-title').textContent = item.title; document.getElementById('lightbox-desc').textContent = item.desc;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+    function closeLightbox() { document.getElementById('lightbox-modal').classList.add('hidden'); }
+
+    const menuCategories = ['All','Burgers','Wraps','Pizzas','Pasta & Salads','Hot Drinks','Iced Coffee','Juices & Mojitos','Milkshakes','Cakes & Pastries','Snacks','Fasting'];
+
+    const menuItems = [
+      { id: 'wollo-special-burger', nameEn: 'Wollo Special Burger', nameAm: 'ወሎ ስፔሻል በርገር', category: 'Burgers', price: 450, prepTime: '15 min', rating: '4.6 (0.5K+)', desc: 'Signature beef burger with cheese, fresh vegetables and Wollo sauce', img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80' },
+      { id: 'beef-burger', nameEn: 'Beef Burger', nameAm: 'የበሬ ስጋ በርገር', category: 'Burgers', price: 350, prepTime: '12 min', rating: '4.6 (0.5K+)', desc: 'Juicy grilled beef patty with fresh vegetables and house sauce', img: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80' },
+      { id: 'cheese-burger', nameEn: 'Cheese Burger', nameAm: 'ቺዝ በርገር', category: 'Burgers', price: 390, prepTime: '13 min', rating: '4.6 (0.5K+)', desc: 'Classic beef burger finished with melted cheese', img: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=700&q=80' },
+      { id: 'crispy-chicken-wrap', nameEn: 'Crispy Chicken Wrap', nameAm: 'የዶሮ ራፕ', category: 'Wraps', price: 380, prepTime: '14 min', rating: '4.6 (0.5K+)', desc: 'Golden chicken tenders wrapped in warm flatbread with garlic mayo and veggies', img: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=700&q=80' },
+      { id: 'veggie-wrap', nameEn: 'Veggie Wrap', nameAm: 'የአትክልት ራፕ', category: 'Wraps', price: 330, prepTime: '12 min', rating: '4.5 (0.5K+)', desc: 'Fresh vegetables, hummus and greens wrapped in warm flatbread', img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80' },
+      { id: 'chicken-fajita-wrap', nameEn: 'Chicken Fajita Wrap', nameAm: 'ቺከን ፋጂታ ራፕ', category: 'Wraps', price: 660, prepTime: '16 min', rating: '4.7 (0.5K+)', desc: 'Grilled chicken, peppers, onions and smoky sauce in a soft wrap', img: 'https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?auto=format&fit=crop&w=700&q=80' },
+      { id: 'tuna-sandwich', nameEn: 'Tuna Sandwich', nameAm: 'ቱና ሳንድዊች', category: 'Wraps', price: 670, prepTime: '10 min', rating: '4.5 (0.5K+)', desc: 'Flaky tuna salad with crisp lettuce and tomato on toasted bread', img: 'https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=700&q=80' },
+      { id: 'wollo-special-pizza', nameEn: 'Wollo Special Pizza', nameAm: 'ወሎ ስፔሻል ፒዛ', category: 'Pizzas', price: 550, prepTime: '18 min', rating: '4.6 (0.5K+)', desc: 'Loaded with seasoned beef, chicken, mozzarella, sweet peppers and black olives', img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80' },
+      { id: 'vegetable-pizza', nameEn: 'Vegetable Pizza', nameAm: 'የአትክልት ፒዛ', category: 'Pizzas', price: 450, prepTime: '16 min', rating: '4.5 (0.5K+)', desc: 'Fresh garden vegetables and mozzarella on a crispy crust', img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80' },
+      { id: 'pasta-tomato', nameEn: 'Pasta with Tomato Sauce', nameAm: 'ፓስታ በቲማቲም ሶስ', category: 'Pasta & Salads', price: 380, prepTime: '14 min', rating: '4.5 (0.5K+)', desc: 'Al dente pasta tossed in rich homemade tomato sauce', img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=700&q=80' },
+      { id: 'pasta-veggie', nameEn: 'Pasta with Vegetable Sauce', nameAm: 'ፓስታ በአትክልት ሶስ', category: 'Pasta & Salads', price: 420, prepTime: '15 min', rating: '4.5 (0.5K+)', desc: 'Pasta with a medley of sautéed seasonal vegetables', img: 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=80' },
+      { id: 'lasagna', nameEn: 'Lasagna', nameAm: 'ላዛኛ', category: 'Pasta & Salads', price: 520, prepTime: '25 min', rating: '4.7 (0.5K+)', desc: 'Layered pasta, rich tomato sauce, and melted cheese baked to perfection', img: 'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?auto=format&fit=crop&w=700&q=80' },
+      { id: 'lentil-salad', nameEn: 'Lentil Salad', nameAm: 'የምስር ሰላጣ', category: 'Pasta & Salads', price: 200, prepTime: '8 min', rating: '4.4 (0.5K+)', desc: 'Cold lentil salad with onion, tomato and lemon dressing', img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80' },
+      { id: 'beetroot-salad', nameEn: 'Beetroot Salad', nameAm: 'የቢትሩት ሰላጣ', category: 'Pasta & Salads', price: 180, prepTime: '7 min', rating: '4.4 (0.5K+)', desc: 'Roasted beetroot with herbs and a light vinaigrette', img: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80' },
+      { id: 'azifa', nameEn: 'Azifa', nameAm: 'አዚፋ', category: 'Pasta & Salads', price: 220, prepTime: '10 min', rating: '4.5 (0.5K+)', desc: 'Green lentil salad with onion, green pepper and lemon', img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80' },
+      { id: 'fossolia', nameEn: 'Fossolia', nameAm: 'ፎሶሊያ', category: 'Pasta & Salads', price: 250, prepTime: '12 min', rating: '4.5 (0.5K+)', desc: 'Green beans, carrots and onions sautéed with mild spices', img: 'https://images.unsplash.com/photo-1567375698348-5d9d5ae99de0?auto=format&fit=crop&w=700&q=80' },
+      { id: 'atkilt-wat', nameEn: 'Atkilt Wat', nameAm: 'አትክልት ወጥ', category: 'Pasta & Salads', price: 250, prepTime: '15 min', rating: '4.5 (0.5K+)', desc: 'Cabbage, carrot and potato stew with gentle spices', img: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80' },
+      { id: 'gomen', nameEn: 'Gomen', nameAm: 'ጎመን', category: 'Pasta & Salads', price: 260, prepTime: '14 min', rating: '4.5 (0.5K+)', desc: 'Collard greens cooked with onion, garlic and mild spices', img: 'https://images.unsplash.com/photo-1590868309235-ea34bed7bd7f?auto=format&fit=crop&w=700&q=80' },
+      { id: 'ethiopian-coffee', nameEn: 'Ethiopian Coffee (Buna)', nameAm: 'የኢትዮጵያ ቡና', category: 'Hot Drinks', price: 90, prepTime: '6 min', rating: '4.8 (0.5K+)', desc: 'Aromatic highland Ethiopian Arabica coffee brewed fresh to order', img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80' },
+      { id: 'macchiato', nameEn: 'Macchiato', nameAm: 'ማኪያቶ', category: 'Hot Drinks', price: 90, prepTime: '4 min', rating: '4.6 (0.5K+)', desc: 'Espresso with a dash of steamed milk foam', img: 'https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=700&q=80' },
+      { id: 'tea', nameEn: 'Tea', nameAm: 'ሻይ', category: 'Hot Drinks', price: 60, prepTime: '3 min', rating: '4.5 (0.5K+)', desc: 'Freshly brewed black tea, served hot', img: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80' },
+      { id: 'jebena-buna', nameEn: 'Jebena Buna', nameAm: 'ጀበና ቡና', category: 'Hot Drinks', price: 170, prepTime: '10 min', rating: '4.9 (0.5K+)', desc: 'Traditional Ethiopian coffee ceremony served from a clay jebena', img: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=700&q=80' },
+      { id: 'mojito', nameEn: 'Fresh Mint & Lime Mojito', nameAm: 'ሞጂቶ', category: 'Juices & Mojitos', price: 210, prepTime: '7 min', rating: '4.7 (0.5K+)', desc: 'Crushed ice, fresh garden mint, lime wedges and sparkling refreshment', img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80' },
+      { id: 'avocado-juice', nameEn: 'Avocado Juice', nameAm: 'አቮካዶ ጁስ', category: 'Juices & Mojitos', price: 130, prepTime: '5 min', rating: '4.6 (0.5K+)', desc: 'Creamy fresh avocado blended with milk and honey', img: 'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=700&q=80' },
+      { id: 'mango-juice', nameEn: 'Mango Juice', nameAm: 'የማንጎ ጁስ', category: 'Juices & Mojitos', price: 130, prepTime: '5 min', rating: '4.6 (0.5K+)', desc: 'Sweet ripe mango blended into a refreshing juice', img: 'https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=700&q=80' },
+      { id: 'papaya-juice', nameEn: 'Papaya Juice', nameAm: 'የፓፓያ ጁስ', category: 'Juices & Mojitos', price: 130, prepTime: '5 min', rating: '4.5 (0.5K+)', desc: 'Fresh papaya juice with a squeeze of lime', img: 'https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=700&q=80' },
+      { id: 'spris', nameEn: 'Spris', nameAm: 'ስፕሪስ', category: 'Juices & Mojitos', price: 160, prepTime: '6 min', rating: '4.6 (0.5K+)', desc: 'Layered fresh avocado, mango and papaya juice', img: 'https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=700&q=80' },
+      { id: 'sugarcane-juice', nameEn: 'Sugarcane Juice', nameAm: 'የሸንኮራ አገዳ ጁስ', category: 'Juices & Mojitos', price: 30, prepTime: '4 min', rating: '4.5 (0.5K+)', desc: 'Freshly pressed sugarcane juice with lime', img: 'https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=700&q=80' },
+      { id: 'iced-coffee', nameEn: 'Iced Coffee', nameAm: 'አይስድ ኮፊ', category: 'Iced Coffee', price: 130, prepTime: '5 min', rating: '4.6 (0.5K+)', desc: 'Chilled espresso over ice with a splash of milk', img: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80' },
+      { id: 'milkshake', nameEn: 'Milkshake (Vanilla/Chocolate)', nameAm: 'ሚልክሼክ', category: 'Milkshakes', price: 200, prepTime: '6 min', rating: '4.6 (0.5K+)', desc: 'Creamy milkshake blended with ice cream and your choice of syrup', img: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80' },
+      { id: 'fudge-cake', nameEn: 'Wollo Fudge Cake Slice', nameAm: 'ቸኮሌት ኬክ', category: 'Cakes & Pastries', price: 220, prepTime: '5 min', rating: '4.6 (0.5K+)', desc: 'Freshly baked rich chocolate sponge layered with silky ganache', img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80' },
+      { id: 'cheesecake', nameEn: 'Cheesecake Slice', nameAm: 'ቺዝኬክ', category: 'Cakes & Pastries', price: 270, prepTime: '5 min', rating: '4.7 (0.5K+)', desc: 'Creamy baked cheesecake on a buttery biscuit base', img: 'https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&w=700&q=80' },
+      { id: 'croissant', nameEn: 'Croissant (plain)', nameAm: 'ክሮሶንት', category: 'Cakes & Pastries', price: 100, prepTime: '3 min', rating: '4.5 (0.5K+)', desc: 'Flaky buttery croissant baked fresh daily', img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80' },
+      { id: 'honey-cake', nameEn: 'Honey Cake', nameAm: 'የማር ኬክ', category: 'Cakes & Pastries', price: 160, prepTime: '5 min', rating: '4.6 (0.5K+)', desc: 'Moist spiced cake sweetened with natural honey', img: 'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=700&q=80' },
+      { id: 'baklava', nameEn: 'Baklava-style Pastry', nameAm: 'ባክላቫ', category: 'Cakes & Pastries', price: 170, prepTime: '4 min', rating: '4.7 (0.5K+)', desc: 'Layered pastry with nuts and honey syrup', img: 'https://images.unsplash.com/photo-1598110750624-207050c4f28c?auto=format&fit=crop&w=700&q=80' },
+      { id: 'sambusa', nameEn: 'Sambusa (vegetable/lentil)', nameAm: 'ሳምቡሳ', category: 'Snacks', price: 25, prepTime: '5 min', rating: '4.6 (0.5K+)', desc: 'Crispy fried pastry filled with spiced lentils and vegetables', img: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80' },
+      { id: 'dabo-kolo', nameEn: 'Dabo Kolo', nameAm: 'ዳቦ ቆሎ', category: 'Snacks', price: 60, prepTime: '4 min', rating: '4.5 (0.5K+)', desc: 'Crunchy roasted barley and wheat snack bites', img: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80' },
+      { id: 'kolo', nameEn: 'Roasted Barley (Kolo)', nameAm: 'ቆሎ', category: 'Snacks', price: 50, prepTime: '3 min', rating: '4.5 (0.5K+)', desc: 'Traditional roasted barley with a nutty crunch', img: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=700&q=80' },
+      { id: 'popcorn', nameEn: 'Popcorn', nameAm: 'ፖፕኮርን', category: 'Snacks', price: 40, prepTime: '3 min', rating: '4.4 (0.5K+)', desc: 'Light and crispy freshly popped corn', img: 'https://images.unsplash.com/photo-1585647347384-2593bc35786b?auto=format&fit=crop&w=700&q=80' },
+      { id: 'shiro', nameEn: 'Shiro (plain)', nameAm: 'ሽሮ', category: 'Fasting', price: 250, prepTime: '15 min', rating: '4.7 (0.5K+)', desc: 'Smooth chickpea stew simmered with mild spices', img: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80' },
+      { id: 'misir-wat', nameEn: 'Misir Wat', nameAm: 'ምስር ወጥ', category: 'Fasting', price: 280, prepTime: '15 min', rating: '4.7 (0.5K+)', desc: 'Spicy red lentil stew with berbere and onions', img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80' },
+      { id: 'kik-alicha', nameEn: 'Kik Alicha', nameAm: 'ኪክ አልጫ', category: 'Fasting', price: 250, prepTime: '15 min', rating: '4.6 (0.5K+)', desc: 'Mild yellow split pea stew with turmeric and onion', img: 'https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?auto=format&fit=crop&w=700&q=80' },
+      { id: 'wollo-family-platter', nameEn: 'Wollo Family Platter + 2 Drinks', nameAm: 'የወሎ ቤተሰብ ፕላተር', category: 'Fasting', price: 650, prepTime: '20 min', rating: '4.9 (0.5K+)', desc: 'Signature share platter with Shiro, Misir Wat, and two fresh juices for the table', img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80' }
+    ];
+
+    const foodImageLinks = {
+      "Wollo Special Burger": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80",
+      "Beef Burger": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80",
+      "Cheese Burger": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=700&q=80",
+      "Crispy Chicken Wrap": "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=700&q=80",
+      "Veggie Wrap": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80",
+      "Chicken Fajita Wrap": "https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?auto=format&fit=crop&w=700&q=80",
+      "Tuna Sandwich": "https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=700&q=80",
+      "Wollo Special Pizza": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80",
+      "Vegetable Pizza": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80",
+      "Pasta with Tomato Sauce": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=700&q=80",
+      "Pasta with Vegetable Sauce": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=80",
+      "Lasagna": "https://images.unsplash.com/photo-1574894709920-11b28e7367e3?auto=format&fit=crop&w=700&q=80",
+      "Lentil Salad": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80",
+      "Beetroot Salad": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80",
+      "Azifa": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80",
+      "Fossolia": "https://images.unsplash.com/photo-1567375698348-5d9d5ae99de0?auto=format&fit=crop&w=700&q=80",
+      "Atkilt Wat": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80",
+      "Gomen": "https://images.unsplash.com/photo-1590868309235-ea34bed7bd7f?auto=format&fit=crop&w=700&q=80",
+      "Ethiopian Coffee (Buna)": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80",
+      "Macchiato": "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=700&q=80",
+      "Tea": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80",
+      "Jebena Buna": "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=700&q=80",
+      "Fresh Mint & Lime Mojito": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80",
+      "Avocado Juice": "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=700&q=80",
+      "Mango Juice": "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=700&q=80",
+      "Papaya Juice": "https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=700&q=80",
+      "Spris": "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=700&q=80",
+      "Sugarcane Juice": "https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=700&q=80",
+      "Iced Coffee": "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80",
+      "Milkshake (Vanilla/Chocolate)": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80",
+      "Wollo Fudge Cake Slice": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80",
+      "Cheesecake Slice": "https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&w=700&q=80",
+      "Croissant (plain)": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80",
+      "Honey Cake": "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=700&q=80",
+      "Baklava-style Pastry": "https://images.unsplash.com/photo-1598110750624-207050c4f28c?auto=format&fit=crop&w=700&q=80",
+      "Sambusa (vegetable/lentil)": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80",
+      "Dabo Kolo": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80",
+      "Roasted Barley (Kolo)": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=700&q=80",
+      "Popcorn": "https://images.unsplash.com/photo-1585647347384-2593bc35786b?auto=format&fit=crop&w=700&q=80",
+      "Shiro (plain)": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80",
+      "Misir Wat": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80",
+      "Kik Alicha": "https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?auto=format&fit=crop&w=700&q=80"
+    };
+
+    menuItems.forEach(item => { if (foodImageLinks[item.nameEn]) item.img = foodImageLinks[item.nameEn]; });
+
+    function renderMenuCategories() {
+      const container = document.getElementById('menu-categories');
+      container.innerHTML = menuCategories.map(cat => {
+        const isActive = cat === activeMenuCategory;
+        return `<button onclick="filterMenu('${cat}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition shrink-0 ${isActive ? 'bg-wollo-gold text-wollo-dark' : 'bg-wollo-card border border-wollo-border text-wollo-muted hover:text-white'}">${cat}</button>`;
+      }).join('');
+    }
+    function renderMenuGrid(items = null) {
+      const grid = document.getElementById('menu-grid');
+      const list = items || (activeMenuCategory === 'All' ? menuItems : menuItems.filter(m => m.category === activeMenuCategory));
+      if (list.length === 0) { grid.innerHTML = `<div class="col-span-full p-10 text-center rounded-2xl bg-wollo-card border border-wollo-border"><p class="text-white font-bold">No items in "${activeMenuCategory}" right now.</p><button onclick="filterMenu('All')" class="mt-3 px-4 py-2 rounded-xl bg-wollo-gold text-wollo-dark font-bold text-xs">Show All Items</button></div>`; return; }
+      grid.innerHTML = list.map(item => {
+        const isFav = favoritesSet.has(item.id);
+        return `<div class="rounded-2xl bg-wollo-card border border-wollo-border overflow-hidden hover:border-wollo-gold/50 transition flex flex-col justify-between shadow-lg">
+          <div>
+            <div class="relative aspect-[16/10] bg-stone-900 overflow-hidden">
+              <img src="${item.img}" alt="${item.nameEn}" onerror="this.src='https://placehold.co/600x400/1E1916/E59843?text=Wollo+Menu'" class="w-full h-full object-cover" />
+              <button onclick="toggleFavorite('${item.id}')" aria-label="Toggle favorite" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-wollo-dark/80 border border-wollo-border flex items-center justify-center text-sm">${isFav ? '❤️' : '🤍'}</button>
+              <div class="absolute bottom-2.5 left-2.5 flex items-center gap-1.5"><span class="px-2 py-0.5 rounded-md bg-wollo-dark/90 text-wollo-gold text-[11px] font-bold">★ ${item.rating}</span><span class="px-2 py-0.5 rounded-md bg-wollo-dark/90 text-stone-300 text-[11px] font-medium">⏱ ${item.prepTime}</span></div>
+            </div>
+            <div class="p-4"><div class="flex items-start justify-between gap-2"><div><h3 class="font-bold text-white text-base">${item.nameEn}</h3><p class="text-xs text-wollo-gold font-medium">${item.nameAm}</p></div><span class="text-base font-extrabold text-white shrink-0">${item.price} ETB</span></div><p class="text-xs text-wollo-muted mt-2">${item.desc}</p></div>
+          </div>
+          <div class="px-4 pb-4 pt-2"><button onclick="addToCart('${item.id}')" class="w-full py-2.5 rounded-xl bg-wollo-dark hover:bg-wollo-gold hover:text-wollo-dark border border-wollo-border hover:border-wollo-gold text-white font-bold text-xs transition flex items-center justify-center gap-1.5">+ Add to Cart</button></div>
+        </div>`;
+      }).join('');
+    }
+    function filterMenu(category) { activeMenuCategory = category; renderMenuCategories(); renderMenuGrid(); }
+    function toggleFavorite(id) { if (favoritesSet.has(id)) { favoritesSet.delete(id); showToast('Removed from your Favorites'); } else { favoritesSet.add(id); showToast('Saved to your Favorites ❤️'); } renderMenuGrid(); }
+    function filterMenuByFavorites() { switchTab('menu'); const favItems = menuItems.filter(m => favoritesSet.has(m.id)); renderMenuGrid(favItems); showToast(`Showing ${favItems.length} favorite item(s)`); }
+
+    let cart = [];
+    let activeCouponCode = '';
+    const VALID_COUPONS = { 'WOLLO10': 10 };
+
+    function toggleCart(open) { const drawer = document.getElementById('cart-drawer'); const backdrop = document.getElementById('cart-drawer-backdrop'); if (open) { backdrop.classList.remove('hidden'); drawer.classList.remove('translate-x-full'); renderCart(); } else { backdrop.classList.add('hidden'); drawer.classList.add('translate-x-full'); } }
+    function addToCart(itemId) { const existing = cart.find(c => c.id === itemId); if (existing) existing.qty += 1; else cart.push({ id: itemId, qty: 1 }); updateCartBadge(); renderCart(); const item = menuItems.find(m => m.id === itemId); showToast(`Added ${item ? item.nameEn : 'item'} to cart!`); }
+    function updateQty(itemId, delta) { const entry = cart.find(c => c.id === itemId); if (!entry) return; entry.qty = Math.max(1, entry.qty + delta); updateCartBadge(); renderCart(); }
+    function removeFromCart(itemId) { cart = cart.filter(c => c.id !== itemId); updateCartBadge(); renderCart(); }
+    function updateCartBadge() { document.getElementById('cart-badge').textContent = cart.reduce((sum, item) => sum + item.qty, 0); }
+    function applyPromoPreset(code) { document.getElementById('cart-coupon-input').value = code; toggleCart(true); applyCartCoupon(); }
+    function applyCartCoupon() {
+      const code = document.getElementById('cart-coupon-input').value.trim().toUpperCase(); const msgEl = document.getElementById('cart-security-msg');
+      if (!code) { activeCouponCode = ''; msgEl.textContent = 'Cleared active promo code.'; renderCart(); return; }
+      if (Object.prototype.hasOwnProperty.call(VALID_COUPONS, code)) { activeCouponCode = code; msgEl.innerHTML = `<span class="text-emerald-400 font-semibold">Coupon applied:</span> "${code}" — ${VALID_COUPONS[code]}% off your order.`; }
+      else { activeCouponCode = ''; msgEl.innerHTML = `<span class="text-red-400 font-semibold">Invalid code:</span> "${code}" is not a recognised promo code.`; }
+      renderCart();
+    }
+    function getCartTotals() { const subtotal = cart.reduce((sum, entry) => { const item = menuItems.find(m => m.id === entry.id); return sum + (item ? item.price * entry.qty : 0); }, 0); const discountPct = VALID_COUPONS[activeCouponCode] || 0; const discountAmount = Math.round(subtotal * (discountPct / 100)); return { subtotal, discountPct, discountAmount, total: Math.max(0, subtotal - discountAmount) }; }
+    function renderCart() {
+      const listEl = document.getElementById('cart-items-list');
+      if (cart.length === 0) { listEl.innerHTML = `<p class="text-xs text-wollo-muted text-center py-8">Your cart is empty. Add a burger, shiro, or coffee!</p>`; }
+      else { listEl.innerHTML = cart.map(entry => { const item = menuItems.find(m => m.id === entry.id); if (!item) return ''; return `<div class="p-3.5 rounded-xl bg-wollo-dark border border-wollo-border flex items-center justify-between gap-3"><div><h4 class="text-xs font-bold text-white">${item.nameEn}</h4><p class="text-[11px] text-wollo-gold">${item.nameAm} • ${item.price} ETB</p><p class="text-[11px] text-stone-400 mt-0.5">Line Total: <strong class="text-white">${item.price * entry.qty} ETB</strong></p></div><div class="flex items-center gap-2"><button onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-wollo-card border border-wollo-border text-white font-bold text-xs">-</button><span class="text-xs font-extrabold text-white">${entry.qty}</span><button onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-wollo-card border border-wollo-border text-white font-bold text-xs">+</button><button onclick="removeFromCart('${item.id}')" class="w-7 h-7 rounded-lg bg-wollo-card border border-wollo-border text-red-400 font-bold text-xs ml-1">✕</button></div></div>`; }).join(''); }
+      const t = getCartTotals(); document.getElementById('cart-subtotal').textContent = `${t.subtotal} ETB`; document.getElementById('cart-discount').textContent = `-${t.discountAmount} ETB (${t.discountPct}%)`; document.getElementById('cart-total').textContent = `${t.total} ETB`;
+    }
+
+    function shareLocation() {
+      const statusEl = document.getElementById('co-location-status'); const clearBtn = document.getElementById('clear-location-btn'); statusEl.classList.remove('hidden');
+      if (!navigator.geolocation) { statusEl.className = 'p-2.5 rounded-lg bg-red-950/40 border border-red-700/50 text-[11px] text-red-200'; statusEl.textContent = '⚠️ Your browser does not support location sharing. Please type your delivery address above.'; return; }
+      statusEl.className = 'p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/50 text-[11px] text-amber-200'; statusEl.textContent = '📡 Getting your exact location... Please allow location access.';
+      navigator.geolocation.getCurrentPosition((pos) => { currentLocation = { lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: Math.round(pos.coords.accuracy || 0) }; const mapsLink = `https://www.google.com/maps?q=${currentLocation.lat},${currentLocation.lng}`; statusEl.className = 'p-2.5 rounded-lg bg-emerald-950/40 border border-emerald-700/50 text-[11px] text-emerald-200'; statusEl.innerHTML = `✅ Location captured (±${currentLocation.accuracy}m accuracy). <a href="${mapsLink}" target="_blank" rel="noopener" class="underline font-semibold hover:text-emerald-100">Preview on Google Maps</a>`; clearBtn.classList.remove('hidden'); showToast('Exact location captured ✅'); }, (err) => { let msg = 'Could not get your location. '; if (err.code === err.PERMISSION_DENIED) msg += 'Location permission was denied — please allow it in your browser settings, or type your address above.'; else if (err.code === err.POSITION_UNAVAILABLE) msg += 'Location is unavailable right now. Please type your address above.'; else if (err.code === err.TIMEOUT) msg += 'It took too long. Please try again, or type your address above.'; else msg += 'Please type your address above.'; statusEl.className = 'p-2.5 rounded-lg bg-red-950/40 border border-red-700/50 text-[11px] text-red-200'; statusEl.textContent = '⚠️ ' + msg; clearBtn.classList.add('hidden'); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+    }
+    function clearLocation() { currentLocation = null; const statusEl = document.getElementById('co-location-status'); const clearBtn = document.getElementById('clear-location-btn'); if (statusEl) { statusEl.classList.add('hidden'); statusEl.textContent = ''; } if (clearBtn) clearBtn.classList.add('hidden'); }
+    function getLocationMapsLink() { if (!currentLocation) return ''; return `https://www.google.com/maps?q=${currentLocation.lat},${currentLocation.lng}`; }
+
+    function openCheckout() { toggleCart(false); switchTab('checkout'); renderCheckoutSummary(); updateOrderTypeFields(); updatePaymentFields(); document.getElementById('checkout-confirmation').classList.add('hidden'); }
+    function renderCheckoutSummary() {
+      const container = document.getElementById('checkout-summary');
+      if (cart.length === 0) { container.innerHTML = `<p class="text-xs text-wollo-muted">Your cart is empty.</p><button type="button" onclick="switchTab('menu')" class="mt-2 px-4 py-2 rounded-xl bg-wollo-gold text-wollo-dark font-bold text-xs">Browse the Menu</button>`; }
+      else { container.innerHTML = cart.map(entry => { const item = menuItems.find(m => m.id === entry.id); if (!item) return ''; return `<div class="flex items-center justify-between gap-3 py-1.5 border-b border-wollo-border/60 last:border-0"><div><span class="text-white font-semibold">${entry.qty}× ${item.nameEn}</span><span class="block text-[11px] text-wollo-gold">${item.nameAm}</span></div><span class="text-white font-bold shrink-0">${item.price * entry.qty} ETB</span></div>`; }).join(''); }
+      const t = getCartTotals(); document.getElementById('co-subtotal').textContent = `${t.subtotal} ETB`; document.getElementById('co-discount').textContent = `-${t.discountAmount} ETB (${t.discountPct}%)`; document.getElementById('co-total').textContent = `${t.total} ETB`;
+    }
+    function getOrderType() { const el = document.querySelector('input[name="order-type"]:checked'); return el ? el.value : 'dinein'; }
+    function updateOrderTypeFields() {
+      const type = getOrderType(); const tableWrap = document.getElementById('co-table-wrap'); const addressWrap = document.getElementById('co-address-wrap'); const tableInput = document.getElementById('co-table'); const addressInput = document.getElementById('co-address');
+      if (type === 'delivery') { tableWrap.classList.add('hidden'); addressWrap.classList.remove('hidden'); tableInput.required = false; addressInput.required = false; }
+      else if (type === 'dinein') { tableWrap.classList.remove('hidden'); addressWrap.classList.add('hidden'); tableInput.required = true; addressInput.required = false; clearLocation(); }
+      else { tableWrap.classList.add('hidden'); addressWrap.classList.add('hidden'); tableInput.required = false; addressInput.required = false; clearLocation(); }
+    }
+    function getPaymentMethod() { const el = document.querySelector('input[name="pay-method"]:checked'); return el ? el.value : 'telebirr'; }
+    function updatePaymentFields() {
+      const method = getPaymentMethod();
+      const info = PAYMENT_INFO[method];
+      document.getElementById('co-pay-instructions').innerHTML = `<span class="block font-bold text-white text-[11px] uppercase tracking-wider">${info.label} details</span>${info.lines.map(l => `<span class="block text-stone-300">${l}</span>`).join('')}${info.extra ? `<span class="block text-amber-300 pt-1">${info.extra}</span>` : ''}`;
+      const proofWrap = document.getElementById('co-proof-wrap');
+      if (proofWrap) {
+        if (method === 'cash') { proofWrap.classList.add('hidden'); clearProofFile(); }
+        else proofWrap.classList.remove('hidden');
+      }
+    }
+    const ORDER_TYPE_LABELS = { dinein: 'Dine-In', takeaway: 'Takeaway', delivery: 'Delivery' };
+    const PAYMENT_LABELS = { telebirr: 'Telebirr', bank: 'CBE Bank Transfer', cash: 'Cash' };
+    let paymentProofDataUrl = '';
+    let lastPlacedOrder = null;
+
+    try {
+      const saved = localStorage.getItem('wollo_last_order');
+      if (saved) lastPlacedOrder = JSON.parse(saved);
+    } catch (_) {}
+
+    function escHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function compressImageToDataUrl(file, maxWidth = 1200, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Could not read the selected image.'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image file.'));
+          img.onload = () => {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const w = Math.round(img.width * scale);
+            const h = Math.round(img.height * scale);
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleProofFile(input) {
+      const statusEl = document.getElementById('co-proof-status');
+      const previewEl = document.getElementById('co-proof-preview');
+      const clearBtn = document.getElementById('co-proof-clear');
+      const file = input && input.files ? input.files[0] : null;
+      if (!file) { clearProofFile(); return; }
+      if (!/^image\/(jpeg|jpg|png|webp)$/i.test(file.type)) {
+        showToast('Please select a JPG, PNG, or WebP screenshot.');
+        clearProofFile();
+        return;
+      }
+      statusEl.className = 'text-[11px] text-amber-200';
+      statusEl.textContent = 'Preparing screenshot...';
+      statusEl.classList.remove('hidden');
+      try {
+        paymentProofDataUrl = await compressImageToDataUrl(file);
+        const approxKb = Math.round((paymentProofDataUrl.length * 0.75) / 1024);
+        previewEl.src = paymentProofDataUrl;
+        previewEl.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+        statusEl.className = 'text-[11px] text-emerald-300';
+        statusEl.textContent = `Screenshot ready (${approxKb} KB) — will upload securely with your order.`;
+      } catch (err) {
+        clearProofFile();
+        showToast(err.message || 'Could not process image.');
+      }
+    }
+
+    function clearProofFile() {
+      paymentProofDataUrl = '';
+      const input = document.getElementById('co-proof-input');
+      const previewEl = document.getElementById('co-proof-preview');
+      const statusEl = document.getElementById('co-proof-status');
+      const clearBtn = document.getElementById('co-proof-clear');
+      if (input) input.value = '';
+      if (previewEl) { previewEl.src = ''; previewEl.classList.add('hidden'); }
+      if (statusEl) { statusEl.textContent = ''; statusEl.classList.add('hidden'); }
+      if (clearBtn) clearBtn.classList.add('hidden');
+    }
+
+    function validateCheckout() {
+      const name = document.getElementById('co-name');
+      const phone = document.getElementById('co-phone');
+      const table = document.getElementById('co-table');
+      const address = document.getElementById('co-address');
+      const type = getOrderType();
+      if (cart.length === 0) { showToast('Your cart is empty — add something delicious first!'); return false; }
+      if (!name.value.trim()) { showToast('Please enter your name.'); name.focus(); return false; }
+      if (!phone.value.trim()) { showToast('Please enter your phone number.'); phone.focus(); return false; }
+      if (type === 'dinein' && !table.value.trim()) { showToast('Please enter your table number.'); table.focus(); return false; }
+      if (type === 'delivery' && !address.value.trim() && !currentLocation) { showToast('Please type your delivery address or tap “Share My Exact Location”.'); address.focus(); return false; }
+      return true;
+    }
+
+    async function copyText(text) {
+      try { await navigator.clipboard.writeText(text); return true; }
+      catch (e) {
+        const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        let ok = false; try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        document.body.removeChild(ta); return ok;
+      }
+    }
+
+    async function submitOrder() {
+      if (!validateCheckout()) return;
+      const errEl = document.getElementById('co-error-msg');
+      const btn = document.getElementById('co-submit-btn');
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Saving your order...';
+
+      const payload = {
+        customerName: document.getElementById('co-name').value.trim(),
+        customerPhone: document.getElementById('co-phone').value.trim(),
+        orderType: getOrderType(),
+        tableNumber: document.getElementById('co-table').value.trim(),
+        deliveryAddress: document.getElementById('co-address').value.trim(),
+        location: currentLocation,
+        notes: document.getElementById('co-notes').value.trim(),
+        paymentMethod: getPaymentMethod(),
+        paymentProofDataUrl: paymentProofDataUrl || null,
+        couponCode: activeCouponCode,
+        items: cart.map(c => ({ id: c.id, qty: c.qty }))
+      };
+
+      try {
+        const res = await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'Could not place your order right now.');
+        }
+
+        const saved = data.order;
+        lastPlacedOrder = { orderCode: saved.orderCode, trackingToken: saved.trackingToken };
+        try { localStorage.setItem('wollo_last_order', JSON.stringify(lastPlacedOrder)); } catch (_) {}
+
+        document.getElementById('confirm-order-code').textContent = saved.orderCode;
+        document.getElementById('confirm-order-token').textContent = saved.trackingToken;
+        document.getElementById('checkout-confirmation-text').textContent =
+          `Thank you! Your order total is ${saved.total} ETB (${PAYMENT_LABELS[saved.paymentMethod] || saved.paymentMethod}). Estimated time: ${saved.eta}.` +
+          (saved.hasPaymentProof ? ' Your payment screenshot was attached securely.' : '');
+
+        const card = document.getElementById('checkout-confirmation');
+        card.classList.remove('hidden');
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        // Reset cart & form after successful database save
+        cart = [];
+        activeCouponCode = '';
+        updateCartBadge();
+        renderCart();
+        renderCheckoutSummary();
+        clearProofFile();
+        clearLocation();
+        updateLastOrderButton();
+        showToast(`Order ${saved.orderCode} saved! Token: ${saved.trackingToken}`);
+      } catch (err) {
+        errEl.textContent = err.message || 'Could not save order. Please try again.';
+        errEl.classList.remove('hidden');
+        showToast('Could not submit order — please check the message below.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Place Order Now';
+      }
+    }
+
+    async function copyLastOrderRef() {
+      if (!lastPlacedOrder) return;
+      const ok = await copyText(`Wollo Cafe Order ${lastPlacedOrder.orderCode} | Token: ${lastPlacedOrder.trackingToken}`);
+      showToast(ok ? 'Order number & token copied!' : 'Copy failed — please note them down.');
+    }
+
+    function updateLastOrderButton() {
+      const btn = document.getElementById('load-last-order-btn');
+      if (!btn) return;
+      if (lastPlacedOrder && lastPlacedOrder.orderCode && lastPlacedOrder.trackingToken) {
+        btn.textContent = `Load My Last Order (${lastPlacedOrder.orderCode})`;
+        btn.classList.remove('hidden');
+      } else {
+        btn.classList.add('hidden');
+      }
+    }
+
+    function trackLastOrder() {
+      if (!lastPlacedOrder) return;
+      switchTab('track');
+      document.getElementById('track-order-id').value = lastPlacedOrder.orderCode;
+      document.getElementById('track-order-token').value = lastPlacedOrder.trackingToken;
+      lookupOrder();
+    }
+
+    function renderProgressBar(status) {
+      const steps = ['Order Received', 'Preparing', 'Out for Delivery', 'Delivered'];
+      if (status === 'Cancelled') {
+        return `<div class="p-3 rounded-xl bg-red-950/40 border border-red-700/50 text-xs text-red-300 font-semibold">This order was cancelled.</div>`;
+      }
+      const normalizedIdx = status === 'Ready for Pickup' ? 2 : steps.indexOf(status);
+      const currentIdx = normalizedIdx >= 0 ? normalizedIdx : 0;
+      return `
+        <div class="grid grid-cols-4 gap-2 pt-2">
+          ${steps.map((step, i) => {
+            const label = (i === 2 && status === 'Ready for Pickup') ? 'Ready for Pickup' : step;
+            const active = i <= currentIdx;
+            return `<div class="text-center">
+              <div class="h-1.5 rounded-full ${active ? 'bg-wollo-gold' : 'bg-stone-800'} mb-1.5"></div>
+              <span class="text-[10px] font-semibold ${active ? 'text-wollo-gold' : 'text-stone-500'}">${label}</span>
+            </div>`;
+          }).join('')}
+        </div>`;
+    }
+
+    async function lookupOrder() {
+      let rawId = document.getElementById('track-order-id').value.trim();
+      if (rawId && !rawId.startsWith('#')) rawId = '#' + rawId;
+      const inputToken = document.getElementById('track-order-token').value.trim().toUpperCase();
+      const container = document.getElementById('track-result-container');
+      const btn = document.getElementById('track-submit-btn');
+
+      if (!rawId || !inputToken) {
+        container.innerHTML = `<p class="text-sm text-wollo-muted">Enter your Order Number and Verification Token above to check live status.</p>`;
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Checking...';
+      try {
+        const res = await fetch(`/api/orders?id=${encodeURIComponent(rawId)}&token=${encodeURIComponent(inputToken)}`);
+        const data = await res.json();
+        if (res.status === 404) {
+          container.innerHTML = `<p class="text-sm text-red-400 font-semibold">${escHtml(data.error)}</p>`;
+          return;
+        }
+        if (res.status === 403) {
+          container.innerHTML = `<div class="p-4 rounded-xl bg-stone-900 border border-amber-600/50 space-y-2"><div class="text-xs font-bold uppercase tracking-wider text-amber-400">🔒 Verification Required</div><p class="text-sm text-white font-semibold">We couldn't verify this order.</p><p class="text-xs text-stone-300">The order number and verification token you entered do not match.</p></div>`;
+          return;
+        }
+        if (!res.ok || !data.ok) {
+          container.innerHTML = `<p class="text-sm text-red-400 font-semibold">${escHtml(data.error || 'Could not load order status.')}</p>`;
+          return;
+        }
+
+        const o = data.order;
+        const dest = o.orderType === 'dinein'
+          ? `Table ${o.tableNumber || '—'} (Dine-In)`
+          : o.orderType === 'delivery'
+            ? (o.deliveryAddress || 'GPS pin shared')
+            : 'Counter Pickup (Takeaway)';
+        const itemsList = (o.items || []).map(i => `<li>${escHtml(i.qty)}× ${escHtml(i.nameEn)} (${escHtml(i.lineTotal)} ETB)</li>`).join('');
+
+        container.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-wollo-border pb-4">
+              <div>
+                <span class="text-xs font-bold text-wollo-gold uppercase">Order ${escHtml(o.orderCode)}</span>
+                <h3 class="text-xl font-bold text-white">${escHtml(o.status)}</h3>
+                <p class="text-xs text-wollo-muted">ETA: ${escHtml(o.eta || 'Updating soon')}</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-wollo-gold/20 border border-wollo-gold/40 text-wollo-gold font-bold text-xs">Total: ${escHtml(o.total)} ETB</span>
+            </div>
+            ${renderProgressBar(o.status)}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pt-2">
+              <div class="p-3.5 rounded-xl bg-wollo-dark border border-wollo-border space-y-1">
+                <span class="text-wollo-muted uppercase font-semibold block">Order Details</span>
+                <p class="text-white font-bold">${escHtml(o.customerName)}</p>
+                <p class="text-stone-300">Phone: ${escHtml(o.customerPhone)}</p>
+                <p class="text-stone-300">Destination: ${escHtml(dest)}</p>
+                <p class="text-stone-300">Payment: ${escHtml(PAYMENT_LABELS[o.paymentMethod] || o.paymentMethod)}${o.hasPaymentProof ? ' (screenshot attached ✅)' : ''}</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-wollo-dark border border-wollo-border space-y-1">
+                <span class="text-wollo-muted uppercase font-semibold block">Ordered Items</span>
+                <ul class="list-disc list-inside text-stone-200 space-y-1">${itemsList}</ul>
+              </div>
+            </div>
+          </div>`;
+      } catch (_) {
+        container.innerHTML = `<p class="text-sm text-red-400 font-semibold">Network error — please try again in a moment.</p>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Check Order Status';
+      }
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-view').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${tabName}`); if (target) target.classList.remove('hidden');
+      document.querySelectorAll('.nav-tab').forEach(btn => { btn.className = btn.dataset.tab === tabName ? 'nav-tab px-3 py-1.5 rounded-xl text-sm font-semibold transition bg-wollo-gold text-wollo-dark' : 'nav-tab px-3 py-1.5 rounded-xl text-sm font-medium transition text-wollo-muted hover:text-white'; });
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => { if (btn.dataset.mtab === tabName) { btn.classList.remove('text-wollo-muted'); btn.classList.add('text-wollo-gold'); } else { btn.classList.remove('text-wollo-gold'); btn.classList.add('text-wollo-muted'); } });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'am' : 'en'; const dict = i18nStrings[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => { const key = el.getAttribute('data-i18n'); if (dict[key]) el.textContent = dict[key]; });
+      showToast(currentLang === 'am' ? 'ቋንቋ ወደ አማርኛ ተቀይሯል' : 'Language switched to English');
+    }
+    let toastTimer = null;
+    function showToast(message) { const toast = document.getElementById('toast'); toast.textContent = message; toast.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.classList.add('hidden'); }, 3500); }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeLightbox(); toggleCart(false); } });
+    window.addEventListener('DOMContentLoaded', () => { renderGallery('all'); renderMenuCategories(); renderMenuGrid(); updateCartBadge(); renderCart(); renderCheckoutSummary(); updateOrderTypeFields(); updatePaymentFields(); updateLastOrderButton(); lookupOrder(); });
+  </script>
+</body>
+</html>
