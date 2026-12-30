@@ -63,6 +63,10 @@
         </div>
         <div class="flex items-center gap-2">
           <label class="hidden sm:inline-flex items-center gap-1.5 text-xs text-wollo-muted cursor-pointer bg-wollo-dark border border-wollo-border px-3 py-1.5 rounded-xl">
+            <input type="checkbox" id="sound-alert-toggle" checked class="accent-wollo-gold" />
+            Sound alert
+          </label>
+          <label class="hidden sm:inline-flex items-center gap-1.5 text-xs text-wollo-muted cursor-pointer bg-wollo-dark border border-wollo-border px-3 py-1.5 rounded-xl">
             <input type="checkbox" id="auto-refresh-toggle" checked class="accent-wollo-gold" />
             Auto-refresh (20s)
           </label>
@@ -90,6 +94,19 @@
         <div class="p-4 rounded-2xl bg-wollo-card border border-wollo-border">
           <span class="text-[11px] uppercase tracking-wider text-wollo-muted font-semibold">Active + Done Revenue</span>
           <p id="kpi-revenue" class="text-2xl font-extrabold text-white mt-1">0 ETB</p>
+        </div>
+      </div>
+
+      <!-- DAILY SALES SUMMARY -->
+      <div class="p-4 rounded-2xl bg-wollo-card border border-wollo-border flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div>
+          <span class="text-[10px] uppercase tracking-wider text-wollo-gold font-bold block">Today's Sales Summary</span>
+          <p id="daily-summary-main" class="text-sm font-extrabold text-white mt-0.5">0 orders • 0 ETB</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-3 py-1.5 rounded-xl bg-wollo-dark border border-wollo-border text-stone-300">Telebirr: <strong id="daily-telebirr" class="text-wollo-gold">0 ETB</strong></span>
+          <span class="px-3 py-1.5 rounded-xl bg-wollo-dark border border-wollo-border text-stone-300">CBE: <strong id="daily-bank" class="text-wollo-gold">0 ETB</strong></span>
+          <span class="px-3 py-1.5 rounded-xl bg-wollo-dark border border-wollo-border text-stone-300">Cash: <strong id="daily-cash" class="text-wollo-gold">0 ETB</strong></span>
         </div>
       </div>
 
@@ -126,8 +143,31 @@
 
     let adminSecret = sessionStorage.getItem('wollo_admin_secret') || '';
     let allOrders = [];
+    let knownOrderCodes = new Set();
+    let hasLoadedOnce = false;
     let currentFilter = 'all';
     let refreshTimer = null;
+
+    function playNewOrderSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.12);
+          gain.gain.setValueAtTime(0.18, now + i * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.12);
+          osc.stop(now + i * 0.12 + 0.36);
+        });
+      } catch (_) {}
+    }
 
     function esc(s) {
       return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -196,7 +236,17 @@
           return false;
         }
         errEl.classList.add('hidden');
-        allOrders = data.orders || [];
+        const nextOrders = data.orders || [];
+        if (hasLoadedOnce) {
+          const hasNew = nextOrders.some(o => !knownOrderCodes.has(o.orderCode));
+          if (hasNew && document.getElementById('sound-alert-toggle').checked) {
+            playNewOrderSound();
+            showToast('🔔 New order received!');
+          }
+        }
+        knownOrderCodes = new Set(nextOrders.map(o => o.orderCode));
+        hasLoadedOnce = true;
+        allOrders = nextOrders;
         updateKPIs();
         renderOrders();
         document.getElementById('last-updated').textContent = `Updated ${new Date().toLocaleTimeString('en-GB')}`;
@@ -218,6 +268,19 @@
         .filter(o => o.status !== 'Cancelled')
         .reduce((sum, o) => sum + (Number(o.total) || 0), 0);
       document.getElementById('kpi-revenue').textContent = `${revenue.toLocaleString()} ETB`;
+
+      const todayStr = new Date().toDateString();
+      const todayOrders = allOrders.filter(o =>
+        o.status !== 'Cancelled' && new Date(o.createdAt).toDateString() === todayStr
+      );
+      const sumBy = (method) => todayOrders
+        .filter(o => o.paymentMethod === method)
+        .reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+      const todayRev = todayOrders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+      document.getElementById('daily-summary-main').textContent = `${todayOrders.length} order${todayOrders.length === 1 ? '' : 's'} • ${todayRev.toLocaleString()} ETB`;
+      document.getElementById('daily-telebirr').textContent = `${sumBy('telebirr').toLocaleString()} ETB`;
+      document.getElementById('daily-bank').textContent = `${sumBy('bank').toLocaleString()} ETB`;
+      document.getElementById('daily-cash').textContent = `${sumBy('cash').toLocaleString()} ETB`;
     }
 
     function renderOrders() {
@@ -285,6 +348,7 @@
               </select>
               <input id="eta-${safeId}" type="text" value="${esc(o.eta || '')}" placeholder="ETA e.g. 15 mins" class="sm:w-36 rounded-xl bg-wollo-dark border border-wollo-border px-3 py-2 text-xs text-white focus:outline-none focus:border-wollo-gold" />
               <button onclick="saveOrder('${safeCode}', '${safeId}')" class="px-4 py-2 rounded-xl bg-wollo-gold text-wollo-dark font-bold text-xs hover:bg-amber-400 transition shrink-0">Save</button>
+              <button onclick="deleteOrder('${safeCode}')" class="px-4 py-2 rounded-xl bg-red-950/60 border border-red-700/60 text-red-300 font-bold text-xs hover:bg-red-900/70 transition shrink-0">Delete</button>
             </div>
           </div>
         `;
@@ -309,6 +373,26 @@
         loadOrders();
       } catch (_) {
         showToast('Network error while saving');
+      }
+    }
+
+    async function deleteOrder(orderCode) {
+      if (!confirm(`Delete order ${orderCode} and its payment screenshot permanently?`)) return;
+      try {
+        const res = await fetch('/api/admin/orders', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json', 'x-admin-secret': adminSecret },
+          body: JSON.stringify({ orderCode })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showToast(data.error || 'Could not delete order');
+          return;
+        }
+        showToast(`${orderCode} deleted${data.proofDeleted ? ' (+ screenshot)' : ''}`);
+        loadOrders();
+      } catch (_) {
+        showToast('Network error while deleting');
       }
     }
 
