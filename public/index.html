@@ -226,7 +226,7 @@
             </div>
             <div id="co-pay-instructions" class="p-4 rounded-xl bg-stone-950 border border-wollo-border text-xs space-y-1.5"></div>
             <div id="co-proof-wrap" class="p-4 rounded-xl bg-amber-950/30 border border-amber-700/50 text-xs text-amber-200 space-y-2.5">
-              <div class="flex gap-2"><span class="text-lg leading-none">📸</span><span><strong class="text-amber-100">Upload your payment screenshot (recommended for faster confirmation).</strong> After paying via Telebirr or CBE, attach your receipt image below. It's stored securely with your order — no Telegram or email needed.</span></div>
+              <div class="flex gap-2"><span class="text-lg leading-none">📸</span><span><strong class="text-amber-100">Upload your payment screenshot (REQUIRED).</strong> After paying via Telebirr or CBE, attach your receipt image below. You cannot place a Telebirr/CBE order without uploading the screenshot.</span></div>
               <div class="flex flex-wrap items-center gap-2">
                 <input id="co-proof-input" type="file" accept="image/jpeg,image/png,image/webp" onchange="handleProofFile(this)" class="block w-full text-xs text-stone-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-wollo-gold file:text-wollo-dark hover:file:bg-amber-400 cursor-pointer" />
                 <button type="button" id="co-proof-clear" onclick="clearProofFile()" class="hidden px-3 py-1.5 rounded-lg bg-stone-800 border border-stone-600 text-white text-[11px] font-semibold hover:bg-stone-700 transition">✕ Remove Image</button>
@@ -778,6 +778,14 @@
       if (!phone.value.trim()) { showToast('Please enter your phone number.'); phone.focus(); return false; }
       if (type === 'dinein' && !table.value.trim()) { showToast('Please enter your table number.'); table.focus(); return false; }
       if (type === 'delivery' && !address.value.trim() && !currentLocation) { showToast('Please type your delivery address or tap “Share My Exact Location”.'); address.focus(); return false; }
+      const payMethod = getPaymentMethod();
+      if ((payMethod === 'telebirr' || payMethod === 'bank') && !paymentProofDataUrl) {
+        const msg = 'Payment screenshot is required for Telebirr and CBE Bank Transfer orders.';
+        showToast(msg);
+        const errEl = document.getElementById('co-error-msg');
+        if (errEl) { errEl.textContent = msg; errEl.classList.remove('hidden'); }
+        return false;
+      }
       return true;
     }
 

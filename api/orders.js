@@ -281,7 +281,13 @@ module.exports = async function handler(req, res) {
       const trackingToken = generateTrackingToken();
 
       let paymentProofPath = null;
-      if ((paymentMethod === 'telebirr' || paymentMethod === 'bank') && body.paymentProofDataUrl) {
+      if (paymentMethod === 'telebirr' || paymentMethod === 'bank') {
+        if (!body.paymentProofDataUrl) {
+          return res.status(400).json({
+            ok: false,
+            error: 'Payment screenshot is required for Telebirr and CBE Bank Transfer orders.'
+          });
+        }
         paymentProofPath = await uploadPaymentProof(cfg, orderCode, body.paymentProofDataUrl);
       }
 
