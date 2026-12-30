@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WolloCafe — At your door in minutes | Kombolcha, Ethiopia</title>
+  <meta name="description" content="Wollo Cafe in Kombolcha, Ethiopia. Flame-grilled burgers, authentic Ethiopian dishes, traditional coffee, pizzas and pastries. Order online and track your order live." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Ethiopic', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            wollo: {
+              dark: '#14110F',
+              card: '#1E1916',
+              border: '#2E2622',
+              gold: '#E59843',
+              amber: '#D97724',
+              red: '#C83E31',
+              cream: '#F9F5F0',
+              muted: '#A69B95'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #14110F; color: #F9F5F0; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .glass-nav { background: rgba(20, 17, 15, 0.88); backdrop-filter: blur(14px); }
+    .pay-option input:checked + div { border-color: #E59843; background-color: rgba(229, 152, 67, 0.10); }
+    .gallery-pill.active { background-color: #E59843; color: #14110F; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-20 md:pb-0 selection:bg-wollo-gold selection:text-wollo-dark">
+
+  <!-- HEADER -->
+  <header class="glass-nav border-b border-wollo-border sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button onclick="switchTab('gallery')" class="text-left group focus:outline-none">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-wollo-gold to-wollo-red flex items-center justify-center text-wollo-dark font-extrabold text-lg shadow-md">W</div>
+          <div>
